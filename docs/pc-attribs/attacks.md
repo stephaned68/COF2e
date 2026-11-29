@@ -70,6 +70,7 @@ Des paramètres optionnels peuvent être ajoutés :
 
 - Pour les armes de type _En main_, vous pouvez spécifier une liste de prédicats si l'arme est portée. Ce paramètre est utilisé par le script **COFantasy2**.
 - Pour les armes de type _Trait_, vous pouvez spécifier le nom de la munition (utile si le suivi simplifié des munitions est activé dans la configuration) ainsi que le nombre dépensé par chaque attaque. La fiche crée automatiquement dans l'onglet _Equipement_ une ressource avec une propriété `type: munitions` si nécessaire, et la lie à l'attaque. Il faut ensuite modifier la quantité de munitions possédées, la ressource étant créée avec une valeur de 1.
+- Vous pouvez également utiliser le type _Trait_ pour une attaque liée à un autre type de ressource (une baguette contenant un sort, un objet utilisable un certain nombre de fois par combat ou par jour). Il suffit ensuite de modifier la propriété `type: munitions` si besoin.
 - Pour les armes de type _Jet_, vous pouvez spécifier le nombre disponible, nombre possédé et taux de perte. Ces paramètres sont utilisés par le script **COFantasy2**.
 
 Un clic sur le bouton d20 permet de lancer le jet d'attaque et de DM dans le chat en tenant compte des divers paramètres.

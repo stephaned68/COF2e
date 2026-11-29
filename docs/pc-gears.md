@@ -106,21 +106,35 @@ Pour chaque élément de la liste, vous indiquez :
 
 Un bouton permet de décompter une ressource et éventuellement d'envoyer un message dans le chat Roll20 selon le type de ressource.
 
-## Munitions 
+## Munitions
 
-Si vous spécifiez une propriété `type: munitions`, la fiche recherche dans les armes une ligne dont le type d'attaque est _Trait_ et dont le nom de munition correspond au nom de la ressource. Elle établit la relation entre les deux éléments pour décrémenter la ressource à chaque attaque et afficher un message d'avertissement lorsque le personnage est à court de munitions.
+Si vous spécifiez une propriété `type: munitions`, la fiche recherche dans les attaques une ligne dont le type est _Trait_ et dont le nom de munition correspond au nom de la ressource. Elle établit la relation entre les deux éléments pour décrémenter la ressource à chaque attaque et afficher un message d'avertissement lorsque le personnage est à court de munitions.
 
 ## Potions de soins
 
-Spécifiez la propriété `type: soins` pour une potion de soins. Quand vous cliquez sur le bouton _Consommable_, un message de chat indiquant le nombre de PV récupérés s'affiche. Par défaut, il s'agit d'une potion de soins standard permettant de récupérer 1d4° PV. Vous pouvez si besoin indiquer une formule de dés différente à la suite du mot `soins`. _Ex :_ : pour paramétrer les Elixirs de guérison du Forgesort, indiquez `type: soins [2d4°+INT]`.
+Spécifiez la propriété `type: soins` pour une potion de soins. Quand vous cliquez sur le bouton _Consommable_, un message de chat indiquant le nombre de PV récupérés s'affiche. Par défaut, il s'agit d'une potion de soins standard permettant de récupérer 1d4° PV. Vous pouvez si besoin indiquer une formule de dés différente entre _[]_ à la suite du mot `soins`.
+
+La fiche sélectionne automatiquement le meilleur bonus de caractéristique entre CHA, CON et +1.
+
+_Ex :_
+_Pour paramétrer une potion de récupération majeure, indiquez `type: soins [3d4°+CHA]`._
 
 ## Potions de mana
 
 Spécifiez la propriété `type: mana` pour une potion de mana. Quand vous cliquez sur le bouton _Consommable_, un message de chat indiquant le nombre de PM récupérés s'affiche.
 
-## Parchemins de sorts
+## Autres potions
 
-Spécifiez la propriété `type: parchemin` pour un parchemin de sort. Indiquez la description du sort dans la description longue. Quand vous cliquez sur le bouton _Consommable_, la description du sort s'affiche dans le chat, avec les paramètres et jets de dés éventuels substitués. Si le nombre disponible tombe à 0, le parchemin est supprimé de la liste.
+Spécifiez la propriété `type: potion` pour un autre type de potion. Quand vous cliquez sur le bouton _Consommable_, les effets de la potion indiqués dans la description longue sont affichés dans un message de chat.
+
+_Ex :_
+_Pour paramétrer les Elixirs de guérison du Forgesort, indiquez `type: potion [2d4°+INT]`._
+
+Si la description de la potion comporte le nom d'une caractéristique, la fiche sélectionne automatiquement le meilleur bonus de caractéristique entre celle-ci, CON et +1.
+
+## Parchemins ou baguette de sorts
+
+Spécifiez la propriété `type: parchemin` pour un parchemin de sort ou `type: baguette` pour une baguette de sort. Indiquez la description du sort dans la description longue. Quand vous cliquez sur le bouton _Consommable_, la description du sort s'affiche dans le chat, avec les paramètres et jets de dés éventuels substitués. Si le nombre disponible tombe à 0, le parchemin ou la baguette est supprimé de la liste.
 
 ## Grimoire
 
