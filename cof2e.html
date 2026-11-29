@@ -17087,15 +17087,23 @@ on("change:repeating_armes:jet-nom", async function(eventInfo) {
     ammoAttr,
     ...resAttrs
   ], function(values) {
-    const ammoName = strval(values[ammoAttr]);
+    let ammoName = strval(values[ammoAttr]);
+    let ammoNb = 1;
+    const matched = ammoName.trim().match(/[ ]+([0-9]+)[ ]*$/);
+    if (matched) {
+      ammoNb = intval(matched[1]);
+      ammoName = ammoName.replace(matched[0], "");
+    }
     if (!resAttrs.find(r => values[r].trim() === ammoName)) {
       const updates = new Map();
       const newResId = generateRowID();
-      const newResRow = rptAttr(rptResources, "res", newResId);
-      updates.set(`${newResRow}-desc`, ammoName);
-      updates.set(`${newResRow}-val`, 1);
-      updates.set(`${newResRow}-props`, "type: munitions");
+      const resRow = rptAttr(rptResources, "res", newResId);
+      updates.set(`${resRow}-desc`, ammoName);
+      updates.set(`${resRow}-val`, ammoNb);
+      updates.set(`${resRow}-props`, "type: munitions");
       updates.set(rptAttr("armes", "jet-resid", rptInfo(ammoAttr).rowId), newResId);
+      if (ammoName !== strval(values[ammoAttr]))
+        updates.set(ammoAttr, ammoName);
       setAttrs(Object.fromEntries(updates));
     }
   });
@@ -20487,7 +20495,7 @@ on("clicked:helpres-btn", function() {
     "title=Propriétés des ressources",
     "subtitle=Liste des codes et valeurs",
     "type: munitions=Pour décompter une munition (armes)",
-    "type: charges=Pour décompter une charge (baguettes)",
+    "type: baguette=Pour décompter une charge",
     "type: soins=Potion de soins *standard* (1d4° PV)",
     "type: soins NdX=Potion de soins (NdX PV)",
     "type: mana=Potion de mana (1d8 PM)",
@@ -21327,7 +21335,7 @@ on("change:repeating_ressources:res-desc", function() {
         updates.set(props, "type: munitions");
         break;
       case resDesc.includes("baguette"):
-        updates.set(props, "type: charges");
+        updates.set(props, "type: baguette");
         break;
       case /potion[s]? de soin[s]?/.test(resDesc):
         updates.set(props, "type: soins");
@@ -21393,7 +21401,7 @@ on("change:repeating_ressources:res-props", function(eventInfo) {
         return;
 
       const props = strval(values[`${rptResources}_res-props`]);
-      if (![ "charges", "munitions" ].includes(getProp(props, "type")?.toLowerCase()))
+      if (![ "baguette", "munitions" ].includes(getProp(props, "type")?.toLowerCase()))
         return;
       
       const desc = strval(values[`${rptResources}_res-desc`]);
@@ -21453,13 +21461,15 @@ on("change:repeating_ressources:res-val", function(eventInfo) {
       return;
     const props = strval(values[rptAttr(section, "res-props", resId)]);
     const [ type, uses ] = splitOnSpace(getProp(props, "type")?.toLowerCase());
-    if (![ "charges", "munitions", "combat", "jour" ].includes(type))
+    if (![ "baguette", "munitions", "combat", "jour" ].includes(type))
       return;
 
     const combatDaily = [ "combat", "jour" ].includes(type);
     let desc = strval(values[rptAttr(section, "res-desclong", resId)]);
     if (desc === "")
       desc = strval(values[rptAttr(section, "res-desc", resId)]);
+    if (type === "baguette")
+      desc = "charges (" + desc + ")";
     const ammoAlert = combatDaily ? intval(uses) : intval(values.cfg_ammo_alert);
     const rptVal = rptAttr(section, "res-val", resId);
     const value = intval(values[rptVal]);
@@ -21477,6 +21487,12 @@ on("change:repeating_ressources:res-val", function(eventInfo) {
         textclass
       });
       sendChatMsg(chatMsg);
+
+      if (type === "baguette" && value <= 0 && resId !== "") {
+        removeRepeatingRow(rptAttr("ressources", "", resId));
+        return;
+      }
+
       if (value < 0)
         setAttrs({ [rptVal]: 0 }, { silent: true });
     }
@@ -21492,7 +21508,7 @@ on("clicked:repeating_ressources:resconso-btn", function (eventInfo) {
   const resId = rptInfo(strval(eventInfo.triggerName).split(":")[1]).rowId;
 
   /**
-   * Check if resource is of certain type
+   * Check if resource is of a certain type
    * @param {string} t - type property of resource
    * @param {string} r - resource name to match
    * @returns {boolean}
@@ -21584,7 +21600,7 @@ on("clicked:repeating_ressources:resconso-btn", function (eventInfo) {
         let alertclass = "";
         let limited = "";
         if (resource(type, "baguette") && remaining > 0)
-          alert = ` charges de`;
+          alert = ` charge${ remaining > 1 ? "s" : "" } de`;
         if (resource(type, "parchemin"))
           if (!resource(rsub, "parchemin") && remaining > 0)
             alert = ` parchemin${ remaining > 1 ? "s" : "" } de`;
@@ -21615,7 +21631,11 @@ on("clicked:repeating_ressources:resconso-btn", function (eventInfo) {
         });
         sendChatMsg(chatMsg);
 
-        if (resource(type, "parchemin") && remaining === 0 && resId !== "") {
+      }
+
+      // remove spell scroll or magic wand
+      if (resource(type, "parchemin") || resource(type, "baguette")) {
+        if (remaining === 0 && resId !== "") {
           removeRepeatingRow(rptAttr("ressources", "", resId));
           updates.clear();
         }
