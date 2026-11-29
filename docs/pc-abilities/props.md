@@ -85,7 +85,7 @@ Vous pouvez identifier la capacité comme étant de type _épique_.
 
 `roll: xxxxx`
 
-Indiquez les valeurs standard `contact` ou `distance` ou `magie` pour demander à la fiche de faire le jet d'attaque correspondant lors de l'utilisation de la capacité.
+Indiquez les valeurs standard `contact` ou `distance` ou `magie` pour demander à la fiche de faire le jet d'attaque correspondant lors de l'utilisation de la capacité. Ajoutez `opposé` ou `opposée` pour que la fiche fasse le jet d'attaque sans sélection du token cible même si l'option de configuration _Attaques ciblées_ est active.
 
 Indiquez la valeur `atk N` pour demander à la fiche de faire le Nième jet de la liste des armes / attaques.
 
@@ -99,9 +99,21 @@ _Paramétrer une capacité pour effectuer un jet d'attaque magique_
 
 `roll: magie`
 
+_Paramétrer une capacité pour effectuer un jet d'attaque magique opposé sans ciblage_
+
+`roll: magie opposé`
+
 _Paramétrer une capacité pour que la fiche lance la deuxième ligne d'attaque :_
 
 `roll: atk 2`
+
+## Jet d'attaque opposé (atko)
+
+`atko: contact`
+`atko: distance`
+`atko: magie`
+
+Indiquez les valeurs standard `contact` ou `distance` ou `magie` pour demander à la fiche de faire le jet d'attaque correspondant sans ciblage du token même si l'option de configuration _Attaques ciblées_ est active.
 
 ## Menu des actions (action)
 

@@ -122,7 +122,7 @@ _Exemple :_ Nombre de dés de DM de l'_attaque sournoise_, nombre d'utilisation 
 
 ## Premiers rangs
 
-Pour chaque voie du PJ, vous pouvez indiquer la valeur du premier rang (1 pour les voies de peuple et de profil, 4 pour les voies de prestige). La fiche stocke le nom du profil dont cette voie est issue.
+Pour chaque voie du PJ, vous pouvez indiquer la valeur du premier rang (1 pour les voies de peuple et de profil, 4 pour les voies de prestige).
 
 Ne pas oublier d'indiquer la valeur de **3** pour le rang de base la voie de prestige du _familier fantastique_.
 
@@ -215,9 +215,9 @@ Vous pouvez activer une option de configuration pour que lorsqu'un bouton d'acti
 
 ## Autres fonctions
 
-Une première icone _Outils_ permet de copier les options de configuration par défaut depuis une fiche de personnage nommée `PJBase`. Après avoir créé et configuré cette fiche, le MJ de la partie doit également cliquer sur cette icone pour que tous les attributs traités soient créés avec une valeur dans l'onglet _Attributes & Abilities_, sans quoi la copie à partir d'autres fiches échouera.
+Une icone _Outils_ permet de copier les options de configuration par défaut depuis une fiche de personnage nommée `PJBase`. Après avoir créé et configuré cette fiche, le MJ de la partie doit également cliquer sur cette icone pour que tous les attributs traités soient créés avec une valeur dans l'onglet _Attributes & Abilities_, sans quoi la copie à partir d'autres fiches échouera.
 
-Une deuxième icone _Outils_ permet de re-calculer un certain nombre d'attributs dérivés dans la fiche. Ce bouton n'est utile qu'en cas de bug, et peut éventuellement corriger des comportements incorrects de la fiche. 
+Une icone _Engrenage_ permet de re-calculer un certain nombre d'attributs dérivés dans la fiche. Ce bouton n'est utile qu'en cas de bug, et peut éventuellement corriger des comportements incorrects de la fiche. 
 
 ---
 

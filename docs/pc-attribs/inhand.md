@@ -1,6 +1,8 @@
 # Sous-onglet _En main_
 
-Ce sous-onglet permet de définir les objets en main principale et main gauche/secondaire.
+Ce sous-onglet permet de définir les objets en main principale et main gauche/secondaire et les potions attachées à la ceinture.
+
+## En main
 
 En main principale, on peut équiper :
 - L'une des armes indiquées dans l'onglet Attaques
@@ -27,6 +29,16 @@ Selon qu'une arme est équipée ou non, un bouton _d20_ apparaît en regard de c
 De plus, selon le type d'armes actuellement en main, une troisième ligne avec un bouton _d20_ peut apparaître pour effectuer deux attaques avec les règles de combat à deux armes (règles p215).
 
 **NB** : _Pour des raisons techniques propres à Roll20, l'utilisation de ce bouton est incompatible avec l'option **Attaques ciblées**. Celle-ci est donc temporairement désactivée et la cible des deux attaques n'est pas demandée par la fiche._
+
+## A la ceinture
+
+Deux emplacements sont disponibles pour porter une potion à la ceinture (cf Compagnon du joueur).
+
+Les listes déroulantes sont chargées avec certains consommables de la section _Ressources_.
+- La propriété `type` doit être `soins`, `mana` ou `potion`.
+- Le nombre de consommables doit être supérieur à 0.
+
+Un bouton _d20_ apparaît en regard de chaque emplacement non vide, et permet d'utiliser le consommable. L'emplacement de la ceinture est aussitôt vidé et la liste des consommables mise à jour, au cas où la dernière ressource aurait été consommée.
 
 ---
 

@@ -16,6 +16,8 @@ Pour chacune, vous indiquez :
 
 Si la fiche reconnaît le nom de l'arme, elle assigne automatiquement ces paramètres. De plus, elle vérifie les armes maîtrisées par le profil du personnage, et ajoute le modificateur d'attaque `deMalus` si le profil ne sait pas manier ce type d'arme, et murmure un message d'avertissement dans le chat Roll20.
 
+Si l'attaque a été créée à partir d'un équipement à l'aide de la case à cocher _A une attaque_, une icône apparaît à droite de la première ligne d'options.
+
 Des paramètres optionnels peuvent être ajoutés :
 - Un effet spécial ou une description affichée dans le chat Roll20. Ce texte est transformé par insertion de jets en ligne s'il y a lieu.
 - Un effet prolongé propre à cette attaque (par exemple, des DM ou un état préjudiciable sur plusieurs rounds). Vous pouvez indiquer jusqu'à 4 paramètres textuels dont les 3 derniers sont optionnels :

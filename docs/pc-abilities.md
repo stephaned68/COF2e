@@ -19,6 +19,7 @@ Cet onglet de la fiche de personnage présente deux vues, les textes cliquables 
 Pour chaque voie, vous indiquez :
 - Le nom de la voie,
 - Le nombre de PV correspondant à la famille de profil pour cette voie (ce nombre est normalement inséré automatiquement si le nom de la voie est reconnu)
+- Le nom du profil dont la voie est issue (ce nom est normalement rempli automatiquement par la fiche), ou le nom de la famille de profil pour une voie de prestige
 - Pour chacun des 5 rangs :
   - Le nom de la capacité (ce nom est inséré automatiquement si le nom de la voie est reconnu),
   - S'il s'agit d'un sort (cette case est cochée automatiquement si le nom de la capacité est reconnu),
