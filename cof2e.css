@@ -301,6 +301,15 @@ button.flat-btn {
   font-weight: normal;
 }
 
+.cofmain .weapon ~ .weapon-opt span.gear-attack {
+  display: none;
+  font-family: pictos;
+  font-variant: normal;
+}
+.cofmain .weapon ~ input:not([value=""]).gear-attack ~ .weapon-opt span.gear-attack {
+  display: inline-block;
+}
+
 .cofmain .rank-summary button[type="roll"].img-btn {
   padding: 0;
   margin-left: 10px;
@@ -1006,8 +1015,9 @@ input[type="hidden"][value="1"].has-buff + .has-buff {
 .npc-attacks .weapon-special {
   grid-template-columns: 25px 1fr;
 }
+
 .pc-attacks .weapon-special-ongoing {
-  grid-template-columns: 60% calc(40% - 5px);
+  grid-template-columns: 60% calc(40% - 15px) 15px;
 }
 
 .pc-attacks input[value=""].ongoing + button.ongoing {
@@ -1074,8 +1084,14 @@ input[type="hidden"][value="1"].has-buff + .has-buff {
   grid-template-columns: 25px 1fr 1fr;
 }
 
+.pc-hands-subtab .pc-bslots {
+  display: grid;
+  grid-template-columns: 25px 2fr 3fr;
+}
+
 .pc-hands input[value="0"].pc-hand ~ button,
-input[value="0"].pc-dual + .pc-dual {
+input[value="0"].pc-dual + .pc-dual,
+.pc-bslots input[value="0"].pc-bslot ~ button {
   display: none;
 }
 
@@ -1318,7 +1334,7 @@ input[value="0"].ability-uses + div.ability-uses {
 
 .pc-config-tab div.pc-configs.first-rank {
   display: grid;
-  grid-template-columns: 50% 50%;
+  grid-template-columns: 80% 20%;
   gap: 2px;
 }
 
@@ -1433,7 +1449,7 @@ input[value="0"].ability-uses + div.ability-uses {
 
 .npc-attacks .weapon {
   display: grid;
-  grid-template-columns: 25px 3.5fr 4fr 1fr 3fr 1fr;
+  grid-template-columns: 25px 3.5fr 4.5fr .75fr 3fr 1fr;
   gap: 2px;
   margin-bottom: 2px;
 }

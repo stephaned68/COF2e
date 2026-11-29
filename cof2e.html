@@ -812,6 +812,7 @@
             <!-- CONTACT -->
             <div class="attack">
               <div class="block-title">
+                <button class="hidden" type="action" name="act_oppcac-btn"></button>
                 <button class="block-title" type="action" name="act_atkcac-btn" title="%{atkcac-btn}">
                   <span class="d20-btn">t</span>
                   AU CONTACT
@@ -835,6 +836,7 @@
             <!-- DISTANCE -->
             <div class="attack">
               <div class="block-title">
+                <button class="hidden" type="action" name="act_opptir-btn"></button>
                 <button class="block-title" type="action" name="act_atktir-btn" title="%{atktir-btn}">
                   <span class="d20-btn">t</span>
                   A DISTANCE
@@ -858,6 +860,7 @@
             <!-- MAGIE -->
             <div class="attack">
               <div class="block-title">
+                <button class="hidden" type="action" name="act_oppmag-btn"></button>
                 <button class="block-title" type="action" name="act_atkmag-btn" title="%{atkmag-btn}">
                   <span class="d20-btn">t</span>
                   MAGIE
@@ -1519,7 +1522,7 @@
 
               </div>
 
-              <input type="hidden" name="attr_arme-gearid" value=""/>
+              <input type="hidden" class="gear-attack" name="attr_arme-gearid" value=""/>
               <input type="hidden" class="cof-wopt-toggle" name="attr_armeopt" value="0"/>
               <div class="weapon-opt">
                 <div class="weapon-special">
@@ -1535,11 +1538,11 @@
                       <input type="text" name="attr_etendu-duree" title="@{etendu-duree} Peut contenir une formule" placeholder="Durée de l'effet">
                       <input type="text" name="attr_etendu-stop" title="@{etendu-stop} Si pas de durée spécifiée" placeholder="Conditions de fin">
                     </details>
+                    <span class="gear-attack" title="Liée à un équipement">j</span>
                   </div>
                 </div>
                 <div class="weapon-option">
-                  <div>
-                  </div>
+                  <div></div>
                   <div class="bordered">
                     <select name="attr_arme-atktype" class="select-md" title="@{arme-atktype} Type d'arme/attaque">
                       <option value="">Type...</option>
@@ -1794,6 +1797,46 @@
             </div>
 
             <div class="sheet-col">
+              
+              <div class="pc-bslots">
+
+                <div>
+                  <input type="hidden" name="attr_ceinture1-btn" value="">
+                  <button type="action" class="hidden" name="act_ceinture1-btn"/>
+                  <input type="hidden" class="pc-bslot" name="attr_ceinture1_btn" value="0">
+                  <button type="roll" class="flat-btn" name="roll_ceinture1" title="%{ceinture1-btn} A la ceinture" value="@{ceinture1-btn}"/>
+                </div>
+
+                <div class="block-title">
+                  <span class="align-self-center">A la ceinture</span>
+                </div>
+                
+                <div class="bordered">
+                  <select name="attr_ceinture1" class="select-xl ceinture1">
+                  </select>
+                </div>
+
+              </div>
+
+              <div class="pc-bslots">
+
+                <div>
+                  <input type="hidden" name="attr_ceinture2-btn" value="">
+                  <button type="action" class="hidden" name="act_ceinture2-btn"/>
+                  <input type="hidden" class="pc-bslot" name="attr_ceinture2_btn" value="0">
+                  <button type="roll" class="flat-btn" name="roll_ceinture2" title="%{ceinture2-btn} A la ceinture" value="@{ceinture2-btn}"/>
+                </div>
+
+                <div class="block-title">
+                  <span class="align-self-center">A la ceinture</span>
+                </div>
+                
+                <div class="bordered">
+                  <select name="attr_ceinture2" class="select-xl ceinture2">
+                  </select>
+                </div>
+
+              </div>
 
             </div>
 
@@ -3248,6 +3291,9 @@
                 </button>
               </div>
               <textarea class="one-row" name="attr_voie1notes" title="@{voie1notes}" placeholder="Notes"></textarea>
+              <div class="d-flex">
+                <input type="text" name="attr_v1profil" title="@{v1profil}" placeholder="Profil" value="">
+              </div>
               <div class="rank">
                 <div class="d-flex">
                   <input type="text" name="attr_voie1-t1" title="@{voie1-t1}" placeholder="Nom de la capacité">
@@ -3344,6 +3390,9 @@
                 </button>
               </div>
               <textarea class="one-row" name="attr_voie2notes" title="@{voie2notes}" placeholder="Notes"></textarea>
+              <div class="d-flex">
+                <input type="text" name="attr_v2profil" title="@{v2profil}" placeholder="Profil" value="">
+              </div>
               <div class="rank">
                 <div class="d-flex">
                   <input type="text" name="attr_voie2-t1" title="@{voie2-t1}" placeholder="Nom de la capacité">
@@ -3440,6 +3489,9 @@
                 </button>
               </div>
               <textarea class="one-row" name="attr_voie3notes" title="@{voie3notes}" placeholder="Notes"></textarea>
+              <div class="d-flex">
+                <input type="text" name="attr_v3profil" title="@{v3profil}" placeholder="Profil" value="">
+              </div>              
               <div class="rank">
                 <div class="d-flex">
                   <input type="text" name="attr_voie3-t1" title="@{voie3-t1}" placeholder="Nom de la capacité">
@@ -3540,6 +3592,9 @@
                 </button>
               </div>
               <textarea class="one-row" name="attr_voie4notes" title="@{voie4notes}" placeholder="Notes"></textarea>
+              <div class="d-flex">
+                <input type="text" name="attr_v4profil" title="@{v4profil}" placeholder="Profil" value="">
+              </div>              
               <div class="rank">
                 <div class="d-flex">
                   <input type="text" name="attr_voie4-t1" title="@{voie4-t1}" placeholder="Nom de la capacité">
@@ -3636,6 +3691,9 @@
                 </button>
               </div>
               <textarea class="one-row" name="attr_voie5notes" title="@{voie5notes}" placeholder="Notes"></textarea>
+              <div class="d-flex">
+                <input type="text" name="attr_v5profil" title="@{v5profil}" placeholder="Profil" value="">
+              </div>   
               <div class="rank">
                 <div class="d-flex">
                   <input type="text" name="attr_voie5-t1" title="@{voie5-t1}" placeholder="Nom de la capacité">
@@ -3732,6 +3790,9 @@
                 </button>
               </div>
               <textarea class="one-row" name="attr_voie6notes" title="@{voie6notes}" placeholder="Notes"></textarea>
+              <div class="d-flex">
+                <input type="text" name="attr_v6profil" title="@{v6profil}" placeholder="Profil" value="">
+              </div>              
               <div class="rank">
                 <div class="d-flex">
                   <input type="text" name="attr_voie6-t1" title="@{voie6-t1}" placeholder="Nom de la capacité">
@@ -3832,6 +3893,9 @@
                 </button>
               </div>
               <textarea class="one-row" name="attr_voie7notes" title="@{voie7notes}" placeholder="Notes"></textarea>
+              <div class="d-flex">
+                <input type="text" name="attr_v7profil" title="@{v7profil}" placeholder="Famille (prestige)" value="">
+              </div>              
               <div class="rank">
                 <div class="d-flex">
                   <input type="text" name="attr_voie7-t1" title="@{voie7-t1}" placeholder="Nom de la capacité">
@@ -3928,6 +3992,9 @@
                 </button>
               </div>
               <textarea class="one-row" name="attr_voie8notes" title="@{voie8notes}" placeholder="Notes"></textarea>
+              <div class="d-flex">
+                <input type="text" name="attr_v8profil" title="@{v8profil}" placeholder="Famille (prestige)" value="">
+              </div>              
               <div class="rank">
                 <div class="d-flex">
                   <input type="text" name="attr_voie8-t1" title="@{voie8-t1}" placeholder="Nom de la capacité">
@@ -4024,6 +4091,9 @@
                 </button>
               </div>
               <textarea class="one-row" name="attr_voie9notes" title="@{voie9notes}" placeholder="Notes"></textarea>
+              <div class="d-flex">
+                <input type="text" name="attr_v9profil" title="@{v9profil}" placeholder="Profil" value="">
+              </div>              
               <div class="rank">
                 <div class="d-flex">
                   <input type="text" name="attr_voie9-t1" title="@{voie9-t1}" placeholder="Nom de la capacité">
@@ -6150,7 +6220,6 @@
                     <span name="attr_voie1nom"></span>
                     <div class="d-flex">
                       <input type="number" name="attr_v1br" title="@{v1br}" value="1">
-                      <input type="text" name="attr_v1profil" title="@{v1profil}" placeholder="Profil" value="">
                     </div>
                   </div>
                 </li>
@@ -6159,7 +6228,6 @@
                     <span name="attr_voie2nom"></span>
                     <div class="d-flex">
                       <input type="number" name="attr_v2br" title="@{v2br}" value="1">
-                      <input type="text" name="attr_v2profil" title="@{v2profil}" placeholder="Profil" value="">
                     </div>
                   </div>
                 </li>
@@ -6168,7 +6236,6 @@
                     <span name="attr_voie3nom"></span>
                     <div class="d-flex">
                       <input type="number" name="attr_v3br" title="@{v3br}" value="1">
-                      <input type="text" name="attr_v3profil" title="@{v3profil}" placeholder="Profil" value="">
                     </div>
                   </div>
                 </li>
@@ -6177,7 +6244,6 @@
                     <span name="attr_voie4nom"></span>
                     <div class="d-flex">
                       <input type="number" name="attr_v4br" title="@{v4br}" value="1">
-                      <input type="text" name="attr_v4profil" title="@{v4profil}" placeholder="Profil" value="">
                     </div>
                   </div>
                 </li>
@@ -6186,7 +6252,6 @@
                     <span name="attr_voie5nom"></span>
                     <div class="d-flex">
                       <input type="number" name="attr_v5br" title="@{v5br}" value="1">
-                      <input type="text" name="attr_v5profil" title="@{v5profil}" placeholder="Profil" value="">
                     </div>
                   </div>
                 </li>
@@ -6195,7 +6260,6 @@
                     <span name="attr_voie6nom"></span>
                     <div class="d-flex">
                       <input type="number" name="attr_v6br" title="@{v6br}" value="1">
-                      <input type="text" name="attr_v6profil" title="@{v6profil}" placeholder="Profil" value="">
                     </div>
                   </div>
                 </li>
@@ -6204,7 +6268,6 @@
                     <span name="attr_voie7nom"></span>
                     <div class="d-flex">
                       <input type="number" name="attr_v7br" title="@{v7br}" value="4">
-                      <input type="text" name="attr_v7profil" title="@{v7profil}" placeholder="Profil" value="">
                     </div>
                   </div>
                 </li>
@@ -6213,7 +6276,6 @@
                     <span name="attr_voie8nom"></span>
                     <div class="d-flex">
                       <input type="number" name="attr_v8br" title="@{v8br}" value="4">
-                      <input type="text" name="attr_v8profil" title="@{v8profil}" placeholder="Profil" value="">
                     </div>
                   </div>
                 </li>
@@ -6222,7 +6284,6 @@
                     <span name="attr_voie9nom"></span>
                     <div class="d-flex">
                       <input type="number" name="attr_v9br" title="@{v9br}" value="1">
-                      <input type="text" name="attr_v9profil" title="@{v9profil}" placeholder="Profil" value="">
                     </div>
                   </div>
                 </li>
@@ -6356,7 +6417,7 @@
 
             <div class="float-right">
               <button type="action" class="flat-btn img-btn" name="act_def_config-btn" title="Importer la configuration&#10;Valider la configuration par défaut (fiche PJBase)">
-                <span class="img-btn">x</span>
+                <span class="img-btn">y</span>
               </button>
               <button type="action" class="flat-btn img-btn" name="act_reset_all-btn" title="Re-calculer attributs&#10;DR, PM, PC, PV max.&#10;Initiative, Défense&#10;Encombrement&#10;Rangs et utilisations capacités&#10;Buffs / De-buffs&#10;Liens Att. <=> Equip.">
                 <span class="img-btn">x</span>
@@ -6723,7 +6784,12 @@
                     <li>Reconnaissance des noms des potions dans les ressources</li>
                     <li>Reconnaissance des noms des capacités de sort</li>
                     <li>Ajout des modificateurs d'attaque <em>predilection</em> et <em>specialisation</em></li>
-                    <li>Ajout d'un bouton pour utiliser un objet</li>
+                    <li>Ajout d'un bouton pour utiliser un objet de l'équipement</li>
+                    <li>Paramétrage de la propriété de capacité <em>roll:<em> pour un jet d'attaque opposé</li>
+                    <li>Affichage d'une icone sur les attaques liées à un équipement</li>
+                    <li>Déplacement du profil d'une voie de l'onglet Configuration à Capacités</li>
+                    <li>Gestion des potions à la ceinture dans l'onglet En main</li>
+                    <li>Amélioration de la gestion des buffs</li>
                   </ul>
                 </details>
               </li>
@@ -10109,8 +10175,11 @@ const SWData = Object.freeze({
         "cha",
         "int",
         "vol",
-        ...nameSeq(9, "rang_voie#"),
+        ...seq(9).map(s => `rang_voie${s}`),
         "rangs_voies",
+        "voies_rang3",
+        "voies_rang4",
+        "voies_rang5",
         "niveau",
       ]
     },
@@ -10497,7 +10566,9 @@ const SWData = Object.freeze({
       "profond",
       "runique",
       "sylvestre"
-    ]
+    ],
+    HANDS: [ "main_princ", "main_autre" ],
+    BELT: [ "ceinture1", "ceinture2" ],
   },
   COINS: [
     "pp",
@@ -12479,7 +12550,7 @@ function setActiveCharacterId(charId){
     
     if(isRunningOnServer()==false){ //if in a browser, use "dispatchEvent" to process the message
         var ev = new CustomEvent("message");
-        ev.data=msg; 
+        ev.data=msg;
         self.dispatchEvent(ev);
     }else{ //otherwise, use the API (server) message processor, "onmessage"
         self.onmessage({data:msg});
@@ -12968,10 +13039,10 @@ function seq(count, base = 1) {
  * @param {number} base - Base number for the sequence (default 1)
  * @returns {string[]}
  */
-function nameSeq(count, name, base = 1) {
+/* function nameSeq(count, name, base = 1) {
   const [ prepend, append ] = name.split("#");
-  return seq(count, base).map(s => `${prepend || ""}${s}${append || ""}`)
-}
+  return seq(count, base).map(s => `${prepend || ""}${s}${append || ""}`);
+}*/
 
 /**
  * Return 9 paths x 5 ranks ability attributes names
@@ -12980,15 +13051,11 @@ function nameSeq(count, name, base = 1) {
  */
 function allPathRanks(attr) {
   const all = [];
-  const template = abilityInfo()[attr];
-  if (template) {
-    const [ start, middle, end ] = template.split("#").map(v => strval(v));
-    seq(9).forEach(p => {
-      seq(5).forEach(r => {
-        all.push(`${start}${p}${middle}${r}${end}`);
-      });
+  seq(9).forEach(path => {
+    seq(5).forEach(rank => {
+      all.push(abilityInfo({ path, rank })[attr]);
     });
-  }
+  });
   return all;
 }
 
@@ -13711,25 +13778,6 @@ function playFX(fxValue) {
  * @returns {abilityInformations}
  */
 function abilityInfo(pathRank = "") {
-  if (pathRank === "") {
-    return {
-      pathName:     "voie#nom",
-      pathPV:       "voie#pv",
-      pathProfile:  "v#profil",
-      pathRank:     "rang_voie#",
-      rankBase:     "v#br",
-      rankName:     "voie#-t#",
-      rankDesc:     "voie#-#",
-      rankOwned:    "v#r#",
-      rankSpell:    "v#r#_spell",
-      rankUse:      "v#r#_use",
-      rankUseMax:   "v#r#_use_max",
-      rankUseFreq:  "v#r#_freq",
-      rankParam:    "v#r#_param",
-      rankProps:    "v#r#_props",
-    };
-  }
-
   let path = 0;
   let rank = 0;
   if (typeof(pathRank) === "string") {
@@ -13745,6 +13793,7 @@ function abilityInfo(pathRank = "") {
     pathName:     `voie${path}nom`,
     pathPV:       `voie${path}pv`,
     pathProfile:  `v${path}profil`,
+    pathRank:     `rang_voie${path}`,
     rankBase:     `v${path}br`,
     rankName:     `voie${path}-t${rank}`,
     rankDesc:     `voie${path}-${rank}`,
@@ -14743,8 +14792,8 @@ on("change:dr_base change:con change:dr_buff", updateDRMax);
 function updatePVMax(eventInfo, changed = "") {
   const owned = allPathRanks("rankOwned");
   const other = [ 
-    ...nameSeq(9, abilityInfo().pathPV),
-    ...nameSeq(9, abilityInfo().rankBase),
+    ...seq(9).map(path => abilityInfo({ path }).pathPV),
+    ...seq(9).map(path => abilityInfo({ path }).rankBase),
     ...allPathRanks("rankProps")
   ];
   getAttrs([
@@ -14887,12 +14936,12 @@ on("change:for", updateLoadLimit);
  * Compute max PM
  * @description Must not be an ability from a psionic path
  */
-function updatePMMax(eventInfo) {
+function updatePMMax() {
   const owned = allPathRanks("rankOwned");
   const spells = allPathRanks("rankSpell");
-  const bRanks = nameSeq(9, abilityInfo().rankBase);
-  const pProfiles = nameSeq(9, abilityInfo().pathProfile);
-  getAttrs([ 
+  const bRanks = seq(9).map(path => abilityInfo({ path }).rankBase);
+  const pProfiles = seq(9).map(path => abilityInfo({ path }).pathProfile);
+  getAttrs([
     "cfg_use_mana", "pmmax_force",
     "vol", "pm_buff",
     "cha", "rangs_voies", "noms_voies", "noms_rangs",
@@ -14944,8 +14993,8 @@ on(changeEvent([ "vol", "pm_buff", "cha", "rangs_voies", "noms_voies", "noms_ran
 function updatePEMax(eventInfo) {
   const owned = allPathRanks("rankOwned");
   const spells = allPathRanks("rankSpell");
-  const bRanks = nameSeq(9, abilityInfo().rankBase);
-  const pProfiles = nameSeq(9, abilityInfo().pathProfile);
+  const bRanks = seq(9).map(path => abilityInfo({ path }).rankBase);
+  const pProfiles = seq(9).map(path => abilityInfo({ path }).pathProfile);
   getAttrs([ 
     "cfg_use_mana", "pemax_force",
     "vol", "pe_buff",
@@ -14987,10 +15036,14 @@ on(changeEvent([ "vol", "pe_buff", "rangs_voies", "noms_voies", "noms_rangs" ]),
 /**
  * On change of an ability spell
  */
-seq(9).forEach(p => {
-  seq(5).forEach(r => {
-    on(`change:v${p}r${r} change:v${p}r${r}_spell`, updatePMMax);
-    on(`change:v${p}r${r} change:v${p}r${r}_spell`, updatePEMax);
+seq(9).forEach(path => {
+  seq(5).forEach(rank => {
+    const events = changeEvent([
+      abilityInfo({ path, rank }).rankOwned, 
+      abilityInfo({ path, rank }).rankSpell
+    ]);
+    on(events, updatePMMax);
+    on(events, updatePEMax);
   });
 });
 
@@ -15223,8 +15276,8 @@ SWData.PC.STATS.forEach(stat => {
       "character_name", "use_skills", "cfg_comp_craft",
       ...abilityRolls,
       ...skillMods,
-      ...nameSeq(4, "custom#_skillname"),
-      ...nameSeq(4, `custom#_${short}`),
+      ...seq(4).map(s => `custom${s}_skillname`),
+      ...seq(4).map(s => `custom${s}_${short}`),
     ], function(values) {
       const charName = strval(values.character_name);
       const crafting = boolval(values.cfg_comp_craft);
@@ -15376,7 +15429,11 @@ on("clicked:init-btn", function () {
  */
 SWData.PC.COMBAT.attacks.forEach(attk => {
   const [ attack, , description ] = attk;
-  on(`clicked:${attack}-btn`, function () {
+  on(clickedEvent([ 
+    `${attack}-btn`,
+    `${ attack.replace("atk", "opp") }-btn` 
+  ]), function (eventInfo) {
+    const atkButton = strval(eventInfo.triggerName).split(":")[1];
     getAttrs([
       attack,
       "cfg_1attack_roll", "cfg_cible",
@@ -15418,17 +15475,20 @@ SWData.PC.COMBAT.attacks.forEach(attk => {
       if (roll.startsWith("1d20") && !useOneRoll)
         atkProps.broll = atkRoll;
       
-      if (boolval(values.cfg_cible)) {
-        if (maneuvers === "") {
-          atkProps.tohit = SWData.settings.tokens.target.def;
-        }
-        else {
+      if (!atkButton.startsWith("opp") && boolval(values.cfg_cible)) {
+        if (maneuvers !== "") {
           atkProps.tohit = SWData.settings.tokens.target.opposed;
           atkProps.opposed = "[[1]]";
+        }
+        else {
+          atkProps.tohit = SWData.settings.tokens.target.def;
         }
         atkProps.target = SWData.settings.tokens.target.name;
         atkProps.targetname = `[[0[${atkProps.target}] ]]`;
       }
+
+      if (atkButton.startsWith("opp"))
+        tags.push("Test opposé");
       
       const chatMsg = rollTemplate(atkProps, { tags });
       sendChatMsg(chatMsg);
@@ -17714,6 +17774,7 @@ on(clickedEvent([ "attack-btn", "atkdual1-btn", "atkdual2-btn" ], "armes"), asyn
       tohit: "",
       target: "",
       targetname: "",
+      opposed: "",
       dmfail: "[[0]]",
       faildm: dmgOnFail,
       savedm: halfDmgOnSave + zeroDmgOnSave,
@@ -17811,8 +17872,7 @@ on(clickedEvent([ "attack-btn", "atkdual1-btn", "atkdual2-btn" ], "armes"), asyn
     if (useAmmo && resourceId !== "" && resourceNbr > 0) {
       const resVal = rptAttr("ressources", "res-val", resourceId);
       getAttrs([ resVal ], function(values) {
-        const munitions = Math.max(0, intval(values[resVal]) - resourceNbr);
-        setAttrs({ [resVal]: munitions });
+        setAttrs({ [resVal]: intval(values[resVal]) - resourceNbr });
       });
     }
 
@@ -17902,7 +17962,7 @@ on("change:optact change:optact_nb " + repeatEvents("tactic", true), async funct
 /**
  * Enable / Disable tactics above attacks
  */
-nameSeq(5, "favtact#_on").forEach(tactOpt => {
+seq(5).map(s => `favtact${s}_on`).forEach(tactOpt => {
   on(`change:${tactOpt}`, function() {
     const favId = tactOpt.split("_")[0] + "_id";
     getAttrs([ tactOpt, favId ], function(values) {
@@ -18023,17 +18083,13 @@ function weaponTrained(profile, weapon, extraTraining) {
 /**
  * Change objects in hands 
  */
-on("change:main_princ change:main_autre", function(eventInfo) {
+on(changeEvent(SWData.PC.HANDS), function(eventInfo) {
   const attribute = eventInfo.sourceAttribute;
   const hand = attribute.split("_")[1];
-  const hands = [
-    "main_princ",
-    "main_autre"
-  ];
   const attrs = [
     attribute,
     "bouclier_eqp",
-    hands[1]
+    SWData.PC.HANDS[1]
   ];
 
   let offWeaponGear = "";
@@ -18074,14 +18130,14 @@ on("change:main_princ change:main_autre", function(eventInfo) {
 
     const [ rowId, twoHands ] = inHand.split("~").splice(1);
     updates.set(`${attribute}_btn`, (rowId) ? 1 : 0);
-    if (hand === hands[0].split("_")[1]) {
+    if (hand === SWData.PC.HANDS[0].split("_")[1]) {
       if (twoHands === "1") {
-        updates.set(hands[1], "2m");
+        updates.set(SWData.PC.HANDS[1], "2m");
         if (hasShield)
           updates.set("bouclier_eqp", 0);
       } else {
-        if (strval(values[hands[1]]) === "2m")
-          updates.set(hands[1], "0");
+        if (strval(values[SWData.PC.HANDS[1]]) === "2m")
+          updates.set(SWData.PC.HANDS[1], "0");
       }
     }
 
@@ -18096,10 +18152,10 @@ on("change:main_princ change:main_autre", function(eventInfo) {
 /**
  * Dual wielding combat
  */
-on("change:main_princ change:main_autre", function() {
-  getAttrs([ "main_princ", "main_autre" ], async function(values) {
-    const mainHand = strval(values.main_princ.split("~")[1]);
-    const offHand = strval(values.main_autre.split("~")[1]);
+on(changeEvent(SWData.PC.HANDS), function() {
+  getAttrs(SWData.PC.HANDS, async function(values) {
+    const mainHand = strval(values[SWData.PC.HANDS[0]].split("~")[1]);
+    const offHand = strval(values[SWData.PC.HANDS[1]].split("~")[1]);
     let dual_wield = 0;
     if (mainHand !== "" && offHand !== "") {
       const offDM = await getAttrsAsync([ rptAttr("armes", "arme-dm", offHand) ]);
@@ -18113,7 +18169,7 @@ on("change:main_princ change:main_autre", function() {
 /**
  * Process in-hand attack button
  */
-on("clicked:main_princ-btn clicked:main_autre-btn", function (eventInfo) {
+on(clickedEvent(SWData.PC.HANDS.map(hand => `${hand}-btn`)), function (eventInfo) {
   const [ button ] = eventInfo.triggerName.split(":").splice(1);
   const hand = button.replace("-btn", "");
   getAttrs([ "character_name", hand ], function(values) {
@@ -18130,15 +18186,44 @@ on("clicked:main_princ-btn clicked:main_autre-btn", function (eventInfo) {
  * Process dual wield attack button
  */
 on("clicked:deux_armes-btn", function () {
-  getAttrs([ "character_name", "main_princ", "main_autre" ], function(values) {
+  getAttrs([ "character_name", ...SWData.PC.HANDS ], function(values) {
     const charName = strval(values.character_name);
     let rowId;
-    [ rowId ] = strval(values.main_princ).split("~").slice(1);
+    [ rowId ] = strval(values[SWData.PC.HANDS[0]]).split("~").slice(1);
     sendChatCmd(`%{${charName}|${ rptAttr("armes", "atkdual1-btn", rowId) }}`);
-    [ rowId ] = strval(values.main_autre).split("~").slice(1);
-    setAttrs({ 
+    [ rowId ] = strval(values[SWData.PC.HANDS[1]]).split("~").slice(1);
+    setAttrs({
       next_roll: `%{${charName}|${ rptAttr("armes", "atkdual2-btn", rowId) }}` + "~" + getDateTime(),
       deux_armes: "atkdual1-btn" + "atkdual2-btn"
+    });
+  });
+});
+
+/**
+ * Change resource at belt
+ */
+SWData.PC.BELT.forEach(slot => {
+  on(`change:${slot}`, function () {
+    getAttrs([ slot ], function(values) {
+      const enabled = strval(values[slot]) !== "0" ? 1 : 0;
+      setAttrs({ [`${slot}_btn`]: enabled  });
+    });
+  });
+});
+
+/**
+ * Process belt use button
+ */
+SWData.PC.BELT.forEach(slot => {
+  on(`clicked:${slot}-btn`, function() {
+    getAttrs( [ "character_name", slot ], function(values) {
+      const charName = strval(values.character_name);
+      const rowId = strval(values[slot]);
+      if (rowId === "")
+        return;
+      const resUse = `%{${charName}|${ rptAttr("ressources", "resconso-btn", rowId) }}`;
+      sendChatCmd(resUse);
+      setAttrs({ [slot]: "0" }, null, () => loadResourceLists());
     });
   });
 });
@@ -18256,6 +18341,7 @@ function actionAbility(path, rank) {
     ...abilityAttrs, 
     "character_name",
     "scriptVersion",
+    "devol",
     "pm", "pe",
     "concentration", "concentration_pow",
     "rangs_voies"
@@ -18403,6 +18489,9 @@ function actionAbility(path, rank) {
       const ogName = strval(getProp(abilityProps, "etendu-nom"));
       if (ogName !== "")
         effectName = ogName;
+      const dEvol = effectName.match(/([0-9]+(d4°|dE|d4e|d4E))/);
+      if (dEvol)
+        effectName = effectName.replace(dEvol[1], expandDEvol(replaceDevol(dEvol[1]), strval(values.devol)));
       let timeSpan = strval(getProp(abilityProps, "etendu-duree"));
       if (timeSpan !== "")
         timeSpan = insertRolls(" " + timeSpan + " ").trim();
@@ -18419,20 +18508,24 @@ function actionAbility(path, rank) {
     let nextRoll = "";
     if (hasProp(abilityProps, "roll")) {
 
-      // search for std attack
-      const search = [
-        { atk: "atkcac", alias: "contact" },
-        { atk: "atktir", alias: "distance" },
-        { atk: "atkmag", alias: "magie" }
-      ];
+      // search for std/opposed attack
       let roll = getProp(abilityProps, "roll").trim();
-      search.forEach(s => {
-        if (cleanText(roll).includes(s.alias))
-          roll = s.atk;
-        if (roll === s.atk)
+      for (const search of [
+        { atk: "oppcac", alias: "contact oppose" },
+        { atk: "atkcac", alias: "contact" },
+        { atk: "opptir", alias: "distance oppose" },
+        { atk: "atktir", alias: "distance" },
+        { atk: "oppmag", alias: "magie oppose" },
+        { atk: "atkmag", alias: "magie" },
+      ]) {
+        if (cleanText(roll).includes(search.alias))
+          roll = search.atk;
+        if (roll === search.atk) {
           roll += "-btn";
-      });
-
+          break;
+        }
+      }
+      
       // search for repeating attack
       if (roll.toLowerCase().startsWith("atk ")) {
         const [ id ] = splitOnSpace(roll)[1];
@@ -18678,7 +18771,7 @@ function checkAbilityPoints(changed = "") {
   const names = allPathRanks("rankName");
   const owned = allPathRanks("rankOwned");
   const props = allPathRanks("rankProps");
-  const baseRank = nameSeq(9, abilityInfo().rankBase);
+  const baseRank = seq(9).map(path => abilityInfo({ path }).rankBase);
   const sacrifices = getSacrificeAttrs();
   getAttrs([ 
     "cfg_pts_capas",
@@ -18759,7 +18852,7 @@ function checkAbilityPoints(changed = "") {
  * @returns {string}
  */
 function simplePathName(fullPathName, cleanup = true) {
-  let simplePathName = fullPathName.toLowerCase().replace(/voie[ ]+(du|des|de la|de l'|de l')/, "");
+  let simplePathName = fullPathName.toLowerCase().replace(/voie[ ]+(du|des|de la|de l'|de l’)/, "");
   if (cleanup)
     simplePathName = cleanText(simplePathName);
   return simplePathName.trim();
@@ -18866,7 +18959,7 @@ on(changeEvent(SWData.settings.level1Paths.map(p => `v${p}r2`)), function(eventI
 seq(9).forEach(path => {
   seq(5).forEach(rank => {
     
-    const ability = abilityInfo({ path, rank }).rankOwned; // `v${path}r${rank}`;
+    const ability = abilityInfo({ path, rank }).rankOwned;
 
     // Handle ability buttons click
     on(`clicked:${ability}-btn`, function() {
@@ -19436,8 +19529,8 @@ SWData.PC.SKILLS.forEach(skill => {
     const statsRolls = SWData.PC.STATS.map(stat => `${ shorten(stat) }_sup`);
     const statsRollMods = SWData.PC.STATS.map(stat => `${ shorten(stat) }_rollmod`);
     const skillAttrs = [ "carac", "bonus", "def" ].map(a => `${skill.name}_${a}`);
-    const customNames = nameSeq(4, "custom#_skillname");
-    const customCaracs = nameSeq(4, "custom#").reduce((all, custom) => {
+    const customNames = seq(4).map(s => `custom${s}_skillname`);
+    const customCaracs = seq(4).map(s => `custom${s}`).reduce((all, custom) => {
       all.push(...SWData.PC.STATS.map(stat => `${custom}_${ shorten(stat) }`));
       return all;
     }, []);
@@ -19746,9 +19839,8 @@ function parseBuffList(attribute) {
           if (result) {
             const [ matched, path, bonus ] = result;
             let pathNumber = intval(path);
-            if (pathNumber === 0) {
+            if (pathNumber === 0)
               pathNumber = findPathByName("rang " + path, getPathNames(values.noms_voies));
-            }
             if (matched && pathNumber > 0)
               value = allRanks[pathNumber - 1];
             if (bonus)
@@ -20028,12 +20120,12 @@ function importPathFromPDF(text, path, base = 1) {
 seq(9).forEach(path => {
   
   on(`clicked:import_v${path}-btn`, function() {
-    getAttrs([ "voie_pdf", "from_drs", `v${path}br` ], function(values) {
+    getAttrs([ "voie_pdf", "from_drs", abilityInfo({ path }).rankBase ], function(values) {
       const text = strval(values.voie_pdf);
       if (text === "")
         return;
            
-      const base = values[`v${path}br`];
+      const base = values[abilityInfo({ path }).rankBase];
       let updates;
       try {
         const data = JSON.parse(text);
@@ -20394,12 +20486,15 @@ on("clicked:helpres-btn", function() {
   sendChatMsg([
     "title=Propriétés des ressources",
     "subtitle=Liste des codes et valeurs",
-    "type: munition=Pour décompter une munition par le nom de la ressource",
+    "type: munitions=Pour décompter une munition (armes)",
+    "type: charges=Pour décompter une charge (baguettes)",
     "type: soins=Potion de soins *standard* (1d4° PV)",
     "type: soins NdX=Potion de soins (NdX PV)",
     "type: mana=Potion de mana (1d8 PM)",
+    "type: potion=Autre potion",
     "type: parchemin=Parchemin de sort",
     "type: grimoire=Sort d'un grimoire",
+    "type: grimoire N=Sort d'un grimoire incrit X fois",
     "type: combat N=Utilisations par combat",
     "type: jour N=Utilisations par jour",
     "desc=Une propriété par ligne"
@@ -20830,10 +20925,6 @@ on("change:repeating_equipement:equip-modprops", function() {
 on("change:repeating_equipement:equip-on", function(eventInfo) {
   const { rowId: equipId } = rptInfo(eventInfo.triggerName);
   const section = "repeating_equipement";
-  const hands = [
-    "main_princ",
-    "main_autre"
-  ];
   processAllGear([ "on", "nom", "props" ], function(gearIds, allGears) {
     getAttrs([
       `${section}_equip-on`,
@@ -20841,7 +20932,7 @@ on("change:repeating_equipement:equip-on", function(eventInfo) {
       `${section}_equip-props`,
       `${section}_equip-atkid`,
       ...allGears,
-      ...hands,
+      ...SWData.PC.HANDS,
       "armor_gearid",
       "shield_gearid",
       "helmet_gearid",
@@ -20883,15 +20974,15 @@ on("change:repeating_equipement:equip-on", function(eventInfo) {
       // unequip weapon in hand
       if (equiped === 0 && atkId !== "") {
         let unEquiped;
-        hands.forEach(hand => {
+        SWData.PC.HANDS.forEach(hand => {
           const [ label, attack ] = strval(values[hand]).split("~");
           if (intval(label) > 0 && attack === atkId.toLowerCase())
             unEquiped = hand;
         });
         if (unEquiped) {
           const updates = { [unEquiped]: "0" };
-          if (unEquiped === hands[0] && strval(values[hands[1]] === "2m"))
-            updates[hands[1]] = "0";
+          if (unEquiped === SWData.PC.HANDS[0] && strval(values[SWData.PC.HANDS[1]] === "2m"))
+            updates[SWData.PC.HANDS[1]] = "0";
           setAttrs(updates);
         }
         return;
@@ -20944,18 +21035,18 @@ on("change:repeating_equipement:equip-on", function(eventInfo) {
           updates.set("armor_gearid", equipId);
         }
         if (shield) {
-          if (strval(values[hands[1]]) === "2m") {
-            updates.set(hands[0], "");
+          if (strval(values[SWData.PC.HANDS[1]]) === "2m") {
+            updates.set(SWData.PC.HANDS[0], "");
             unEquip2Hands = true;
           }
-          updates.set(hands[1], "bouclier");
+          updates.set(SWData.PC.HANDS[1], "bouclier");
           updates.set("shield_gearid", equipId);
         }
         if (helmet)
           updates.set("helmet_gearid", equipId);
       } else {
-        if (shield && strval(values[hands[1]]) === "bouclier")
-          updates.set(hands[1], "");
+        if (shield && strval(values[SWData.PC.HANDS[1]]) === "bouclier")
+          updates.set(SWData.PC.HANDS[1], "");
         if (armor && equipId === strval(values.armor_gearid))
           updates.set("armor_gearid", "");
         if (shield && equipId === strval(values.shield_gearid))
@@ -20967,7 +21058,7 @@ on("change:repeating_equipement:equip-on", function(eventInfo) {
       if (updates.size > 0)
         setAttrs(Object.fromEntries(updates));
 
-      if (unEquip2Hands) {
+      if (unEquip2) {
         sendChatMsg(rollTemplate({
           lsub: "En main",
           rsub: "Bouclier",
@@ -21229,33 +21320,27 @@ on("change:repeating_ressources:res-desc", function() {
   getAttrs([ desc, props ], function(values) {
     const updates = new Map();
     const resDesc = singleSpace(cleanText(strval(values[desc])));
-    switch (resDesc) {
-      case "potion de soin":
-      case "potion de soins":
-      case "potions de soin":
-      case "potions de soins":
+    switch (true) {
+      case resDesc.includes("flèche"):
+      case resDesc.includes("carreau"):
+      case resDesc.includes("balle"):
+        updates.set(props, "type: munitions");
+        break;
+      case resDesc.includes("baguette"):
+        updates.set(props, "type: charges");
+        break;
+      case /potion[s]? de soin[s]?/.test(resDesc):
         updates.set(props, "type: soins");
         break;
-      case "potion de recuperation mineure":
-      case "potions de recuperation mineure":
-      case "potion de soin mineure":
-      case "potion de soins mineure":
-      case "potion de soins mineurs":
-      case "potions de soins mineurs":
-      case "potions de soins mineures":
+      case /potion[s]? de recuperation mineure[s]?/.test(resDesc):
+      case /potion[s]? de soin[s]? mineur[e]?[s]?/.test(resDesc):
         updates.set(props, "type: soins [1d4°+CHA]");
         break;
-      case "potion de recuperation majeure":
-      case "potions de recuperation majeure":
-      case "potion de soin majeure":
-      case "potion de soins majeure":
-      case "potion de soins majeurs":
-      case "potions de soins majeurs":
-      case "potions de soins majeures":
+      case /potion[s]? de recuperation majeure[s]?/.test(resDesc):
+      case /potion[s]? de soin[s]? majeur[e]?[s]?/.test(resDesc):
         updates.set(props, "type: soins [3d4°+CHA]");
         break;
-      case "potion de mana":
-      case "potions de mana":
+      case /potion[s]? de mana/.test(resDesc):
         updates.set(props, "type: mana");
         break;
     }
@@ -21284,7 +21369,7 @@ on("change:repeating_ressources:res-modprops", function() {
 });
 
 /**
- * On set resource = ammo
+ * On set resource = ammo / charges
  */
 on("change:repeating_ressources:res-props", function(eventInfo) {
   const { rowId: resourceId } = rptInfo(eventInfo.sourceAttribute);
@@ -21308,7 +21393,7 @@ on("change:repeating_ressources:res-props", function(eventInfo) {
         return;
 
       const props = strval(values[`${rptResources}_res-props`]);
-      if (getProp(props, "type")?.toLowerCase() !== "munitions")
+      if (![ "charges", "munitions" ].includes(getProp(props, "type")?.toLowerCase()))
         return;
       
       const desc = strval(values[`${rptResources}_res-desc`]);
@@ -21361,28 +21446,39 @@ on("change:repeating_ressources:res-val", function(eventInfo) {
 
   const section = "ressources";
   const resId = rptInfo(eventInfo.sourceAttribute).rowId;
-  const attrs = rptAttrs(section, [ "res-desc", "res-val", "res-props" ], resId);
+  const attrs = rptAttrs(section, [ "res-desc", "res-desclong", "res-val", "res-props" ], resId);
   getAttrs([ "cfg_use_ammo", "cfg_ammo_alert", ...attrs ], function (values) {
     const useAmmo = boolval(values.cfg_use_ammo);
     if (!useAmmo)
-      return;    
+      return;
     const props = strval(values[rptAttr(section, "res-props", resId)]);
-    if (getProp(props, "type")?.toLowerCase() !== "munitions")
+    const [ type, uses ] = splitOnSpace(getProp(props, "type")?.toLowerCase());
+    if (![ "charges", "munitions", "combat", "jour" ].includes(type))
       return;
 
-    const desc = strval(values[rptAttr(section, "res-desc", resId)]);
-    const ammoAlert = intval(values.cfg_ammo_alert);
-    const value = intval(values[rptAttr(section, "res-val", resId)]);
+    const combatDaily = [ "combat", "jour" ].includes(type);
+    let desc = strval(values[rptAttr(section, "res-desclong", resId)]);
+    if (desc === "")
+      desc = strval(values[rptAttr(section, "res-desc", resId)]);
+    const ammoAlert = combatDaily ? intval(uses) : intval(values.cfg_ammo_alert);
+    const rptVal = rptAttr(section, "res-val", resId);
+    const value = intval(values[rptVal]);
     if (value <= 0 || value <= ammoAlert) {
-      const text = value <= 0 ? `Plus de ${desc}` : `Plus que ${value} ${desc}`;
+      let text = "";
+      if (combatDaily)
+        text = value <= 0 ? `Max. ${uses} fois par ${type}` : `Reste ${value} fois sur ${uses} par ${type}`;
+      else
+        text = value <= 0 ? `Plus de ${desc}` : `Plus que ${value} ${desc}`;
       const textclass = value <= 0 ? "fumble" : "secondary";
       const chatMsg = rollTemplate({
         lsub: "Attaque",
-        rsub: "Munitions",
+        rsub: combatDaily ? capitalize(desc) : capitalize(type),
         text,
         textclass
       });
       sendChatMsg(chatMsg);
+      if (value < 0)
+        setAttrs({ [rptVal]: 0 }, { silent: true });
     }
   });
 });
@@ -21394,6 +21490,15 @@ on("clicked:repeating_ressources:resconso-btn", function (eventInfo) {
   const section = "ressources";
   const resAttrs = [ "res-desc", "res-desclong", "res-val", "res-props" ];
   const resId = rptInfo(strval(eventInfo.triggerName).split(":")[1]).rowId;
+
+  /**
+   * Check if resource is of certain type
+   * @param {string} t - type property of resource
+   * @param {string} r - resource name to match
+   * @returns {boolean}
+   */
+  const resource = (t, r) => t.toLowerCase().startsWith(r);
+
   getAttrs([ ...rptAttrs(section, resAttrs), "pm", "pm_max" ], function (values) {
     const updates = new Map();
     const value = intval(values[rptAttr(section, "res-val")]);
@@ -21411,18 +21516,19 @@ on("clicked:repeating_ressources:resconso-btn", function (eventInfo) {
     const type = strval(getProp(props, "type"));
 
     // heal PV
-    if (type.toLowerCase().startsWith("soins")) {
+    if (resource(type, "soins")) {
       let [ ...roll ] = type.trim().split(" ").slice(1);
       if (roll.length === 0)
         roll.push("1d4°");
       heal = insertRolls(roll.join(" "));
       if (heal.includes("@{cha}")) {
-        heal = heal.replace("@{cha}", "{0d0+@{cha},0d0+@{con}}kh1");
+        heal = heal.replace("@{cha}", "{0d0+@{cha},0d0+@{con},0d0+1}kh1");
+        heal = heal.replace("[CHA]", "[CHA ou CON ou +1]")
       }
       healdesc = "PV";
     }
     // heal PM
-    if (type.toLowerCase().startsWith("mana")) {
+    if (resource(type, "mana")) {
       heal = "[[1d8]]";
       healdesc = "PM";
       mana = "[[1]]";
@@ -21445,9 +21551,29 @@ on("clicked:repeating_ressources:resconso-btn", function (eventInfo) {
       sendChatMsg(chatMsg);
     }
 
+    if (resource(type, "potion")) {
+      let text = description;
+      description = "";
+      if (text !== "") {
+        const matched = text.match(/(@{(agi|for|per|cha|int|vol)})/)
+        if (matched) {
+          const [ attr, stat ] = matched.slice(1);
+          text = text.replace(attr, `{0d0+${attr},0d0+@{con},0d0+1}kh1`);
+          text = text.replace(`[${ stat.toUpperCase() }]`, `[${ stat.toUpperCase() } ou CON ou +1]`)
+        }
+        const chatMsg = rollTemplate({
+          lsub: "Potion",
+          rsub,
+          text
+        });
+        sendChatMsg(chatMsg);
+      }
+    }
+
     if (
-      type.toLowerCase().startsWith("parchemin") ||
-      type.toLowerCase().startsWith("grimoire")
+      resource(type, "baguette") ||
+      resource(type, "parchemin") ||
+      resource(type, "grimoire")
     ) {
       let text = description;
       description = "";
@@ -21457,10 +21583,12 @@ on("clicked:repeating_ressources:resconso-btn", function (eventInfo) {
         let alertPM = "";
         let alertclass = "";
         let limited = "";
-        if (type.startsWith("parchemin"))
-          if (!rsub.toLowerCase().startsWith("parchemin") && remaining > 0)
+        if (resource(type, "baguette") && remaining > 0)
+          alert = ` charges de`;
+        if (resource(type, "parchemin"))
+          if (!resource(rsub, "parchemin") && remaining > 0)
             alert = ` parchemin${ remaining > 1 ? "s" : "" } de`;
-        if (type.startsWith("grimoire")) {
+        if (resource(type, "grimoire")) {
           alert = ` utilisation${ remaining > 1 ? "s" : "" } de`;
           rsub = rsub.replace(/ \(L|l\)/, "");
           limited = " (L)";
@@ -21487,7 +21615,7 @@ on("clicked:repeating_ressources:resconso-btn", function (eventInfo) {
         });
         sendChatMsg(chatMsg);
 
-        if (type.startsWith("parchemin") && remaining === 0 && resId !== "") {
+        if (resource(type, "parchemin") && remaining === 0 && resId !== "") {
           removeRepeatingRow(rptAttr("ressources", "", resId));
           updates.clear();
         }
@@ -21495,7 +21623,7 @@ on("clicked:repeating_ressources:resconso-btn", function (eventInfo) {
     }
 
     if (
-      [ "combat", "jour" ].some(freq => type.toLowerCase().startsWith(freq)) && 
+      [ "combat", "jour" ].some(freq => resource(type, freq)) && 
       description !== ""
     ) {
       const chatMsg = rollTemplate({
@@ -21579,7 +21707,7 @@ function rebuildRanks() {
   seq(9).forEach(v => {
     allPaths.push([]);
     seq(5).forEach(r => {
-      allPaths[v - 1].push(`v${v}r${r}`);
+      allPaths[v - 1].push(abilityInfo({ path: v, rank: r }).rankOwned);
     });
   });
   const allRanks = allPaths.reduce((all, path) => {
@@ -21588,7 +21716,7 @@ function rebuildRanks() {
     });
     return all;
   }, []);
-  const allBases = nameSeq(9, "v#br");
+  const allBases = seq(9).map(path => abilityInfo({ path }).rankBase);
   getAttrs([ ...allRanks, ...allBases ], function(values) {
     const ranks = new Map();
     allPaths.forEach((path, v) => {
@@ -21596,7 +21724,8 @@ function rebuildRanks() {
       ranks.set(`rang_voie${pathNum}`, 0);
       path.forEach((rank, r) => {
         if (intval(values[rank]) === 1) {
-          const rankInPath = intval(values[`v${pathNum}br`]) + r;
+          //const rankInPath = intval(values[`v${pathNum}br`]) + r;
+          const rankInPath = intval(values[abilityInfo({ path: pathNum }).rankBase]) + r;
           ranks.set(`rang_voie${pathNum}`, rankInPath);
         }
       });
@@ -21743,7 +21872,7 @@ on("clicked:def_config-btn", function() {
   ];
   const languages = [
     ...SWData.PC.LANGUAGES.map(lang => `$nom_${lang}`),
-    ...nameSeq(4, "$nom_lang#")
+    ...seq(4).map(s => `$nom_lang${s}`)
   ];
   getAttrs([ "character_name", "sheet_type", ...allConfigs, ...languages ], function(values) {
     const sheetBase = isPC(values.sheet_type) ? "PJBase" : "PNJBase";
@@ -22012,7 +22141,7 @@ on("change:custom sheet:opened", rebuildCustom);
 /**
  * On changing the stats associated with custom skills
  */
-nameSeq(4, "custom#").forEach(custom => {
+seq(4).map(s => `custom${s}`).forEach(custom => {
   const custSkillStats = SWData.PC.STATS.map(stat => `${custom}_${ shorten(stat) }`);
   const events = eventList("change", custSkillStats, " ");
   on(events, function() {
@@ -22895,7 +23024,7 @@ on("clicked:rolls_menu-btn", function () {
  */
 on("clicked:skills_menu-btn", function () {
   const skillMods = SWData.PC.SKILLS.map((skill) => `${ skill.name }_bonus`);
-  const customSkills = nameSeq(4, "custom#_skillname");
+  const customSkills = seq(4).map(s => `custom${s}_skillname`);
   getAttrs([ "character_name", ...skillMods, ...customSkills ], function (values) {
     const charName = strval(values.character_name);
     const skillSelect = SWData.PC.SKILLS
@@ -23191,7 +23320,7 @@ function displayCheckup() {
     "pc", "pc_max", "cfg_shadow",
     "pm", "pm_max",
     ...allConditions(),
-    "main_princ", "main_autre",
+    ...SWData.PC.HANDS,
     ...owned,
     ...allPathRanks("rankName"),
     ...allPathRanks("rankUse"),
@@ -24192,7 +24321,7 @@ on("clicked:boss", function () {
       case "berserker":
         atkBonus = (niveau < 10 ? 4 : 2) * boss;
         pc_max += boss;
-        dm = `+${ invtal(boss * 2) }d4° DM`;
+        dm = `+${ intval(boss * 2) }d4° DM`;
         break;
       case "resistant":
         def += (niveau < 10 ? 4 : 2) * boss;
@@ -25473,8 +25602,8 @@ function migrateSheet(sheetType, curVer) {
  * @returns {Map} updated Map of attributes
  */
 function rebuildPathAll(updates, values) {
-  const allRanks = seq(9).map(p => values[`rang_voie${p}`]);
-  const allNames = seq(9).map(p => values[`voie${p}nom`]);
+  const allRanks = seq(9).map(path => values[`rang_voie${path}`]);
+  const allNames = seq(9).map(path => values[abilityInfo({ path }).pathName]);
   updates.set("rangs_voies", allRanks.join(","));
   updates.set("noms_voies", allNames.join("|"));
   return updates;
@@ -25486,10 +25615,10 @@ function rebuildPathAll(updates, values) {
  */
 function loadAttackLists(section) {
   processAllAttacks(section, [ "atktype", "label", "nom", "2m" ], function(rowIds, allAttacks) {
-    getAttrs([ "main_princ", "main_autre", "bouclier_eqp", ...allAttacks ], function(values) {
+    getAttrs([ ...SWData.PC.HANDS, "bouclier_eqp", ...allAttacks ], function(values) {
       let attackList = [];
-      const mainHand = strval(values.main_princ);
-      const otherHand = strval(values.main_autre);
+      const mainHand = strval(values[SWData.PC.HANDS[0]]);
+      const otherHand = strval(values[SWData.PC.HANDS[1]]);
       const shield = boolval(values.bouclier_eqp);
       rowIds.forEach(id => {
         const type = strval(values[rptAttr(section, "arme-atktype", id)]);
@@ -25504,7 +25633,7 @@ function loadAttackLists(section) {
           selected: false,
         });
       });
-
+      
       // main hand
       let mHandList = [
         { label: "Rien en main"   , value: "0", selected: false },
@@ -25550,6 +25679,54 @@ function loadAttackLists(section) {
 }
 
 /**
+ * Load resources lists
+ * @returns {void}
+ */
+async function loadResourceLists() {
+  const rptResources = "ressources";
+  let resIds = await getSectionIDsAsync(rptResources);
+  const values = await getAttrsAsync(
+    [
+      ...SWData.PC.BELT,
+      ...resIds.map(id => rptAttr(rptResources, "res-desc", id)),
+      ...resIds.map(id => rptAttr(rptResources, "res-val", id)),
+      ...resIds.map(id => rptAttr(rptResources, "res-props", id)),
+    ]
+  );
+  resIds = resIds.filter(id => {
+    if (numval(values[rptAttr(rptResources, "res-val", id)]) === 0)
+      return;
+    const props = strval(values[rptAttr(rptResources, "res-props", id)]);
+    if (!hasProp(props, "type"))
+      return false;
+    if (![ "soins", "mana", "potion" ].includes(splitOnSpace(getProp(props, "type"))[0]))
+      return false;
+    return true;
+  });
+  if (resIds.length === 0)
+    return;
+  
+  const beltList = resIds.map(id => {
+    return ({ 
+      label: strval(values[rptAttr(rptResources, "res-desc", id)]),
+      value: id
+    });
+  });
+
+  SWData.PC.BELT.forEach(slot => {
+    const opts = [
+      { label: "Rien à la ceinture", value: "0" },
+      ...beltList.map(c => ({ selected: c.value === strval(values[slot]) , ...c }))
+    ];
+    populateListOptions({
+      elemSelector: "." + slot,
+      optionsArray: opts,
+    });
+  });
+
+}
+
+/**
 * Parse semantic version label
 * @param {string} version
 * @returns version object
@@ -25580,12 +25757,12 @@ on("sheet:opened", function() {
     "pnjatk",
     "npcrolluse_label",
     "cfg_shadow",
-    ...nameSeq(9, abilityInfo().pathRank), // "rang_voie#"),
-    ...nameSeq(9, abilityInfo().pathName), // "voie#nom"),
+    ...seq(9).map(path => abilityInfo({ path }).pathRank),
+    ...seq(9).map(path => abilityInfo({ path }).pathName),
   ], function (values) {
     
     const sheetType = strval(values.sheet_type);
-    
+        
     const verCOF1 = Number(values.version);
     if (!isNaN(verCOF1)) {
       migrateCOF1Sheet(sheetType, verCOF1);
@@ -25625,10 +25802,14 @@ on("sheet:opened", function() {
       // rebuild paths & buffs infos
       updates = rebuildPathAll(updates, values);
       rebuildBuffValues();
+      // Load in-hand attack lists
+      loadAttackLists("armes");
+      // Load potions at belt
+      loadResourceLists();
     }
 
     // Load in-hand attack lists
-    loadAttackLists(`${ isNPC(sheetType) ? "npc" : "" }armes`)
+    //loadAttackLists(`${ isNPC(sheetType) ? "npc" : "" }armes`);
 
     // Set companion attributes from master
     if (isNPC(sheetType)) {
@@ -25707,9 +25888,9 @@ on("sheet:opened change:character_name", function() {
       "caract_menu",
       "caract_select",
       "init",
-      "main_princ",
-      "main_autre",
+      ...SWData.PC.HANDS,
       "deux_armes",
+      ...SWData.PC.BELT,
       ...allRanks.filter(owned => boolval(values[owned]))
     ].map(b => [ `${b}-btn`, `%{${charName}|${b}-btn}` ]));
 
@@ -25753,7 +25934,7 @@ function updateAbilityList() {
     ...allRanksOwned,
     ...allPathRanks("rankName"),
     ...allPathRanks("rankProps"),
-    ...nameSeq(9, abilityInfo().pathName)
+    ...seq(9).map(path => abilityInfo({ path }).pathName)
   ];
   getAttrs(allRanks, function(values) {
     const abilityList = allRanksOwned
@@ -25778,7 +25959,7 @@ on("sheet:opened "
   + changeEvent(allPathRanks("rankOwned")) 
   + changeEvent(allPathRanks("rankName"))
   + changeEvent(allPathRanks("rankProps"))
-  + changeEvent(nameSeq(9, abilityInfo().pathName)), updateAbilityList);
+  + changeEvent(seq(9).map(path => abilityInfo({ path }).pathName)), updateAbilityList);
 
 /**
  * Update labels in gears

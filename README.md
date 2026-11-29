@@ -18,10 +18,15 @@ v1.18.0 [Screenshot](cof2e.png)
   - Ajout d'options de dés aux jets de caractéristiques
   - Ajout des compétences d'artisanat du Compagnon du joueur
   - Ajout d'une option de configuration des langues (Osgild/Golarion)
-  - Reconnaissance des noms des potions dans les ressources
+  - Reconnaissance des noms des potions dans la section _Ressources_
   - Reconnaissance des noms des capacités de sort
   - Ajout des modificateurs d'attaque `predilection` et `specialisation`
-  - Ajout d'un bouton pour utiliser un objet
+  - Ajout d'un bouton pour utiliser un objet dans la section _Equipement_
+  - Ajout du jet d'attaque opposé dans la propriété de capacité `roll: xxxx`
+  - Affichage d'une icone sur les attaques liées à un équipement
+  - Déplacement du profil d'une voie de l'onglet _Configuration_ à _Capacités_
+  - Gestion des potions à la ceinture dans l'onglet _En main_
+  - Amélioration de la gestion des buffs
 
 - Fiche de PNJ:
   - Ajout d'un bouton de transfert d'une ressource à un PJ
