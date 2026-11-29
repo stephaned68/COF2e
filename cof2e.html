@@ -21250,6 +21250,8 @@ on(changeEvent([
         atkmods.push("deMalus");
         sendChatMsg(wp.message, { whisper: "gm", template: "" });
       }
+      if (cleanText(equipment).includes("petoire") || cleanText(equipment).includes("mousquet"))
+        atkmods.push("poudre");
       if (atkmods.length > 0)
         attributes.set(rowId + "atkmods", atkmods.join(","));
       if (options.length > 0)
