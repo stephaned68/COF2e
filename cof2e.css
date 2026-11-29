@@ -1058,7 +1058,7 @@ input[type="hidden"][value="1"].has-buff + .has-buff {
 .pc-attacks .weapon-trait,
 .npc-attacks .weapon-trait {
   display: grid;
-  grid-template-columns: 25px 20%;
+  grid-template-columns: 25px 40%;
   gap: 2px;
   margin-bottom: 2px;
 }

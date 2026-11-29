@@ -24,6 +24,7 @@ v1.18.0 [Screenshot](cof2e.png)
   - Ajout d'un bouton pour utiliser un objet dans la section _Equipement_
   - Ajout du jet d'attaque opposé dans la propriété de capacité `roll: xxxx`
   - Affichage d'une icone sur les attaques liées à un équipement
+  - Ajout de la propriété d'arme `recharge` pour l'action de rechargement
   - Déplacement du profil d'une voie de l'onglet _Configuration_ à _Capacités_
   - Gestion des potions à la ceinture dans l'onglet _En main_
   - Amélioration de la gestion des buffs

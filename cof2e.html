@@ -1605,6 +1605,13 @@
                       <input type="hidden" name="attr_jet-resid" value="">
                       <input type="text" name="attr_jet-nom" title="@{jet-nom}" placeholder="Nom de la munition">
                       <input type="number" class="two-digits" name="attr_jet-nbre" title="@{jet-nbre} Nombre de munitions dépensées" value="1">
+                      <span class="align-self-center">Recharger&nbsp;:&nbsp;</span>
+                      <select class="select select-sm" name="attr_jet-recharge" title="@{jet-recharge} Type d'action pour recharger">
+                        <option value="">-</option>
+                        <option value="G">G</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                      </select>
                     </div>
                   </div>
               </div>
@@ -6787,6 +6794,7 @@
                     <li>Ajout d'un bouton pour utiliser un objet de l'équipement</li>
                     <li>Paramétrage de la propriété de capacité <em>roll:<em> pour un jet d'attaque opposé</li>
                     <li>Affichage d'une icone sur les attaques liées à un équipement</li>
+                    <li>Ajout de la propriété d'arme <em>recharge</em> pour l'action de rechargement</li>
                     <li>Déplacement du profil d'une voie de l'onglet Configuration à Capacités</li>
                     <li>Gestion des potions à la ceinture dans l'onglet En main</li>
                     <li>Amélioration de la gestion des buffs</li>
@@ -10582,6 +10590,7 @@ const SWData = Object.freeze({
     "type-dm",
     "portee",
     "critique",
+    "recharge",
     "usure",
     "bonus-def",
     "armure",
@@ -10940,6 +10949,7 @@ const SWData = Object.freeze({
         "dm-1m: 1d6",
         "portee: 10",
         "type-dm: perforants",
+        "recharge: M",
       ],
       tags: [ "arbalete de poing", "arbalete", "tir", "tir-lg" ]
     },
@@ -10950,6 +10960,7 @@ const SWData = Object.freeze({
         "dm-2m: 2d4",
         "portee: 30",
         "type-dm: perforants",
+        "recharge: M",
       ],
       tags: [ "arbalete legere", "arbalete", "tir", "tir-lg" ]
     },
@@ -10960,6 +10971,7 @@ const SWData = Object.freeze({
         "dm-2m: 2d6",
         "portee: 60",
         "type-dm: perforants",
+        "recharge: L",
       ],
       tags: [ "arbalete lourde", "arbalete", "tir" ]
     },
@@ -11038,6 +11050,7 @@ const SWData = Object.freeze({
         "dm-1m: 1d10",
         "portee: 20",
         "type-dm: perforants",
+        "recharge: L",
       ],
       tags: [ "petoire", "poudre" ]
     },
@@ -11048,6 +11061,7 @@ const SWData = Object.freeze({
         "dm-2m: 2d6",
         "portee: 50",
         "type-dm: perforants",
+        "recharge: L",
       ],
       tags: [ "mousquet", "poudre" ]
     },
@@ -16937,6 +16951,8 @@ on("change:repeating_armes:arme-nom clicked:renum_atk-btn", function(eventInfo) 
               updates.set(rptAttr(rptAtk, "arme-crit"), value);
             if (name === "type-dm")
               updates.set(rptAttr(rptAtk, "arme-dmtype"), value);
+            if (name === "recharge")
+              updates.set(rptAttr(rptAtk, "jet-recharge"), value);
           });
           if (cleanText(values.cataille) === "petite") {
             const hands = smallSizeWeapon(dm1m, dm2m);
@@ -20351,6 +20367,7 @@ on("clicked:helpgear-btn", async function() {
     selected === 1 ? "type-dm:=Types de dommages" : "",
     selected === 1 ? "critique:=Seuil de critique" : "",
     selected === 1 ? "portee:=Portée arme à distance" : "",
+    selected === 1 ? "recharge:=Action pour recharger" : "",
     selected === 1 ? "usure:=Seuil d'usure" : "",
     selected === 2 ? "bonus-def:=Bonus DEF de l'armure ou du bouclier" : "",
     selected === 2 ? "armure:=Bonus DEF de l'armure" : "",
@@ -21156,6 +21173,7 @@ on(changeEvent([
       "portee",
       "lancer",
       "usure",
+      "recharge",
       "special",
       "atk",
       "bonus-dm",
@@ -21226,6 +21244,8 @@ on(changeEvent([
       let special = [ strval(attackRow.get("special")), description ].filter(s => strval(s) !== "");
       attributes.set(rowId + "special", special.join("\n"));
       attributes.set(rowId + "atktype", (atk === "atkcac") ? "main" : "trait");
+      if (attackRow.has("recharge"))
+        attributes.set(rptAttr("armes", "jet-recharge", attackId), attackRow.get("recharge"));
       attributes.set(rowId + "gearid", gearId);
       if (usure && attackRow.has("usure"))
         attributes.set(rowId + "usure", intval(attackRow.get("usure")));
