@@ -44,6 +44,7 @@ Les codes et valeurs correspondantes que vous pouvez indiquer sont :
   - `portee` : portée de l'arme à distance
   - `lancer` : portée de l'arme lancée
   - `usure` : seuil d'usure
+  - `recharge` : type d'action pour recharger l'arme
   - `special` : valeur du champ _Spécial_
   - `atk` : nom de l'attribut attaque (si différent de celui par défaut)
     - `atkcac`, `atktir`, `atkmag`
@@ -51,6 +52,7 @@ Les codes et valeurs correspondantes que vous pouvez indiquer sont :
   - `bonus-dm` : nom de la caractéristique à ajouter aux DM (si différent de celle par défaut)
   - `atkmods`, `mods` : modificateurs de l'attaque (liste de mots-clés séparés par des `,`)
   - `options` : options d'attaque (principalement pour le script **COFantasy2**). Toutes les valeurs des propriétés qui ne font pas partie de la liste ci-dessus sont ajoutées dans ce champ.
+
 - Pour les protections (armures et boucliers) :
   - `bonus-def` : bonus apporté à la DEF par l'armure ou le bouclier
   - `armure` : bonus apporté à la DEF par l'armure
@@ -60,6 +62,7 @@ Les codes et valeurs correspondantes que vous pouvez indiquer sont :
   - `casque` : RD du casque contre les DM critiques
   - `casque-malus` : malus à la PER & Init du casque porté
   - `agi-max` : valeur maximum d'AGI pour port de l'armure
+
 - Pour les armes magiques :
   - `magie` : valeur du bonus au jet pour toucher et DM
   - `magieAtt` : valeur du bonus magique au jet pour toucher
