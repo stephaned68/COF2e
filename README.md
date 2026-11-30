@@ -8,11 +8,11 @@ Testez la version beta sur [Roll20](https://app.roll20.net/join/20677494/PzCI6Q)
 
 ## Version courante
 
-v1.18.0 [Screenshot](cof2e.png)
+v1.19.0 [Screenshot](cof2e.png)
 
 ## Notes de version
 
-### Version _1.19.0_ (prochaine)
+### Version _1.19.0_ (2026-11-30)
 
 - Fiche de PJ:
   - Ajout d'options de dés aux jets de caractéristiques

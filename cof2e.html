@@ -135,7 +135,7 @@
     <div>
       <img
         class="logo"
-        title="Version 1.18.0 - 20/09/2026"
+        title="Version 1.19.0 - 30/11/2026"
         src="https://raw.githubusercontent.com/Roll20/roll20-character-sheets/master/ChroniquesOublieesFantasy2/cof2e_logo.jpg"
       />
       <div class="d-flex m2">
@@ -6782,7 +6782,7 @@
               <li>
                 <details name="version">
                   <summary>
-                    <strong>Version 1.19.0</strong> (2026-11)
+                    <strong>Version 1.19.0</strong> (2026-11-30)
                   </summary>
                   <ul>
                     <li>Ajout d'options de dés aux jets de caractéristiques</li>
@@ -8597,7 +8597,7 @@
               <li>
                 <details name="version">
                   <summary>
-                    <strong>Version 1.19.0</strong>
+                    <strong>Version 1.19.0</strong> (2026-11-30)
                   </summary>
                   <ul>
                     <li>Ajout d'un bouton de transfert d'une ressource à un PJ</li>
@@ -25850,9 +25850,6 @@ on("sheet:opened", function() {
       loadResourceLists();
     }
 
-    // Load in-hand attack lists
-    //loadAttackLists(`${ isNPC(sheetType) ? "npc" : "" }armes`);
-
     // Set companion attributes from master
     if (isNPC(sheetType)) {
       setCompanion(values);
@@ -26012,22 +26009,23 @@ async function updateLabelsInGears() {
   const atkIds = await getSectionIDsAsync("armes");
 
   getAttrs([
+    "scriptVersion",
     ...gearIds.map(id => rptAttr("equipement", "equip-atkid", id)),
     ...atkIds.map(id => rptAttr("armes", "arme-label", id))
   ], function(values) {
-
     const updates = new Map();
     gearIds
     .filter(id => strval(values[rptAttr("equipement", "equip-atkid", id)]) !== "")
     .forEach(id => {
       const atkId = strval(values[rptAttr("equipement", "equip-atkid", id)]).toLowerCase();
-      const label = strval(values[rptAttr("armes", "arme-label", atkId)]);
-      if (label !== "")
-        updates.set(rptAttr("equipement", "equip-atklbl", id), ":" + label);
+      let label = strval(values[rptAttr("armes", "arme-label", atkId)]);
+      if (label !== "") {
+        label = hasMODScript(values) ? ":" + label : "";
+        updates.set(rptAttr("equipement", "equip-atklbl", id), label);
+      }
     });
     if (updates.size > 0)
       setAttrs(Object.fromEntries(updates));
-
   });
 
 }
