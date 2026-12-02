@@ -1,8 +1,8 @@
 <div class="cofmain">
   <!-- Nouvelle version fiche -->
-  <input type="hidden" name="attr_verfdp" value="1.19.0">
+  <input type="hidden" name="attr_verfdp" value="1.20.0">
   <!-- Version courante fiche -->
-  <input type="hidden" name="attr_version" value="1.19.0">
+  <input type="hidden" name="attr_version" value="1.20.0">
     <!-- Edit locked -->
   <input type="hidden" name="attr_locked" value="0">
 
@@ -9452,7 +9452,7 @@
 
 /**
  * COF2e Sheet Worker
- * v1.19.0
+ * v1.20.0
  */
 
 const SWData = Object.freeze({
@@ -10619,7 +10619,7 @@ const SWData = Object.freeze({
     },
     {
       name: "Bâton ferré",
-      altname: "",
+      altname: "baton noueux",
       props: [
         "dm-2m: 1d6",
         "type-dm: contondants",
@@ -21486,25 +21486,44 @@ on("change:repeating_ressources:res-val", function(eventInfo) {
     if (![ "baguette", "munitions", "combat", "jour" ].includes(type))
       return;
 
+    let lsub = ({
+      baguette: "Baguette",
+      munitions: "Attaque",
+      combat: "Ressource",
+      jour: "Ressource",
+    })[type];
+    let rsub = capitalize(type);
+
     const combatDaily = [ "combat", "jour" ].includes(type);
-    let desc = strval(values[rptAttr(section, "res-desclong", resId)]);
-    if (desc === "")
-      desc = strval(values[rptAttr(section, "res-desc", resId)]);
-    if (type === "baguette")
-      desc = "charges (" + desc + ")";
-    const ammoAlert = combatDaily ? intval(uses) : intval(values.cfg_ammo_alert);
+
+    const longDesc = strval(values[rptAttr(section, "res-desclong", resId)]);
+    let desc = strval(values[rptAttr(section, "res-desc", resId)]);
+    if (desc.includes("-") || desc.includes("_"))
+      if (longDesc !== "")
+        desc = longDesc;
+
     const rptVal = rptAttr(section, "res-val", resId);
     const value = intval(values[rptVal]);
+
+    let alertAmmo = intval(values.cfg_ammo_alert);
+    if (type === "baguette") {
+      rsub = desc;
+      desc = "charges (" + desc + ")";
+      alertAmmo = value;
+    }
+    const ammoAlert = combatDaily ? intval(uses) : alertAmmo;
     if (value <= 0 || value <= ammoAlert) {
       let text = "";
-      if (combatDaily)
+      if (combatDaily) {
+        rsub = capitalize(desc);
         text = value <= 0 ? `Max. ${uses} fois par ${type}` : `Reste ${value} fois sur ${uses} par ${type}`;
-      else
+      } else {
         text = value <= 0 ? `Plus de ${desc}` : `Plus que ${value} ${desc}`;
+      }
       const textclass = value <= 0 ? "fumble" : "secondary";
       const chatMsg = rollTemplate({
-        lsub: "Attaque",
-        rsub: combatDaily ? capitalize(desc) : capitalize(type),
+        lsub,
+        rsub,
         text,
         textclass
       });
