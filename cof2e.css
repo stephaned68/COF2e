@@ -194,6 +194,7 @@ option.optgroup {
   --cof-light: whitesmoke;
   --cof-hilite: #6f5b41;
   --cof-click: tomato;
+  --span-scroll: 110px;
 
   /* General Styles */
   width: 100%;
@@ -484,6 +485,31 @@ div.path div.block-title {
   white-space: nowrap; 
   overflow: hidden; 
   text-overflow: ellipsis;
+}
+
+.scroll-container {
+  display: inline-block;
+  width: var(--span-scroll);
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.scroll-text {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+  transition: transform 1s linear;
+}
+
+/* On hover, shift left by 100% of the text's width, 
+   then pull back by the container's width so it stops right at the end */
+.scroll-container:hover .scroll-text {
+  max-width: none;         /* Releases width limit so full text can slide */
+  text-overflow: clip;     /* Removes the "..." while scrolling */
+  transform: translateX(calc(-100% + var(--span-scroll)));
 }
 
 .cofmain input[value="0"].has-secret + .has-secret,
