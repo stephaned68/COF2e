@@ -21171,7 +21171,7 @@ on("change:repeating_equipement:equip-on", function(eventInfo) {
       // un-equip any other armor or shield
       gears.keys().forEach(id => {
         if (equiped && id !== equipId)
-          updates.set(`${section}_${id}_equip-on`, 0);
+          updates.set(rptAttr(section, "equip-on", id), 0);
       });
 
       // nothing equiped...
@@ -22067,13 +22067,31 @@ on("clicked:def_config-btn", function() {
     ...SWData.PC.LANGUAGES.map(lang => `$nom_${lang}`),
     ...seq(4).map(s => `$nom_lang${s}`)
   ];
-  getAttrs([ "character_name", "sheet_type", ...allConfigs, ...languages ], function(values) {
+  const attrName = (attr) => attr.replace(/^\$/, "");
+  getAttrs([
+    "character_name", "sheet_type",
+    ...allConfigs.map(attr => attrName(attr)),
+    ...languages.map(attr => attrName(attr))
+  ], function(values) {
     const sheetBase = isPC(values.sheet_type) ? "PJBase" : "PNJBase";
 
     // PJBase / PNJBase : make sure all attributes are created
     if (strval(values.character_name).trim() === sheetBase) {
       const updates = new Map();
-      allConfigs.filter(attr => !attr.startsWith("$")).forEach(attr => updates.set(attr, intval(values[attr])));
+      allConfigs.forEach(attr => {
+        if (attr.startsWith("$"))
+          updates.set(attrName(attr), strval(values[attrName(attr)]))
+        else
+          updates.set(attr, intval(values[attr]))
+      });
+      if (isPC(values.sheet_type)) {
+        languages.forEach(language => {
+          language = language.slice(1);
+          if(!values[language]) {
+            updates.set(language, "");
+          }
+        });
+      }
       setAttrs(Object.fromEntries(updates));
       return;
     }
@@ -22102,19 +22120,21 @@ on("clicked:def_config-btn", function() {
     });
 
     // Special : languages
-    const askLangs = languages.map(attr => `{{${attr.slice(1)}=[[0[@{${sheetBase}|${attr.slice(1)}}] ]]}}`).join(" ");
-    startRoll("! " + askLangs, values => {
-      const updates = new Map();
-      languages.forEach(langAttr => {
-        const value = getRollData(values, langAttr.slice(1));
-        if (!value.startsWith(sheetBase) && strval(value) !== "")
-          updates.set(langAttr.slice(1), value);
+    if (isPC(values.sheet_type)) {
+      const askLangs = languages.map(attr => `{{${attr.slice(1)}=[[0[@{${sheetBase}|${attr.slice(1)}}] ]]}}`).join(" ");
+      startRoll("! " + askLangs, values => {
+        const updates = new Map();
+        languages.forEach(langAttr => {
+          const value = getRollData(values, langAttr.slice(1));
+          if (!value.startsWith(sheetBase) && strval(value) !== "")
+            updates.set(langAttr.slice(1), value);
+        });
+        if (updates.size > 0)
+          setAttrs(Object.fromEntries(updates));
+  
+        finishRoll(values.rollId);
       });
-      if (updates.size > 0)
-        setAttrs(Object.fromEntries(updates));
-
-      finishRoll(values.rollId);
-    });
+    }
   });
 });
 
