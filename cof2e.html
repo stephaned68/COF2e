@@ -6305,6 +6305,7 @@
             </details>
             
             <details name="config-col2">
+              <input type="hidden" name="attr_voies_rang", value="">
               <summary>
                 <h4>Voies avec rang acquis</h4>
               </summary>
@@ -9565,6 +9566,7 @@ const SWData = Object.freeze({
     visibleClass: "visible",
     peoplePath: 1,
     profilePaths: [ 2, 3 ],
+    allProfilePaths: [ 2, 3, 4, 5, 6 ],
     level1Paths: [ 1, 2, 3 ],
     prestigePaths: [ 7, 8 ],
     minLevels: [ 1, 2, 3, 5, 7, 9, 11, 13 ],
@@ -13878,6 +13880,7 @@ function playFX(fxValue) {
  * @property {number} rank - rank number
  * @property {string} pathName - path name attribute
  * @property {string} pathPV - path PV attribute
+ * @property {string} pathProfile - path profile name
  * @property {string} rankBase - base rank number
  * @property {string} rankName - ability name attribute
  * @property {string} rankDesc - ability description attribute
@@ -13991,7 +13994,7 @@ function ownedAbilityTree(values) {
     if (!path)
       return;
     const owned = getRankNames(pathName, values).slice(0, ranks[ix]);
-    abilities.push({ name: pathName, profile: path.profile, abilities: owned });
+    abilities.push({ name: pathName, num: ix + 1, profile: path.profile, abilities: owned });
   });
   return abilities;
 }
@@ -19145,6 +19148,42 @@ seq(9).forEach(path => {
 });
 
 /**
+ * Update paths with attained ranks 3,4,5
+ */
+on("sheet:opened"
+  + " " + changeEvent(SWData.settings.allProfilePaths.map(path => abilityInfo({ path }).pathProfile))
+  + " " + changeEvent(SWData.settings.allProfilePaths.map(path => `rang_voie${path}`))
+, function() {
+  const pathRanks = SWData.settings.allProfilePaths.map(path => `rang_voie${path}`);
+  const attrs = [
+    "profil",
+    ...SWData.settings.allProfilePaths.map(path => abilityInfo({ path }).pathProfile),
+    ...pathRanks,
+  ];
+  getAttrs(attrs, function(values) {
+    const profil = strval(values.profil);
+    const updates = {
+      voies_rang3: 0,
+      voies_rang4: 0,
+      voies_rang5: 0,
+    }   
+    SWData.settings.allProfilePaths.forEach((path, ix) => {
+      const rank = intval(values[pathRanks[ix]]);
+      const pathProfile = strval(values[abilityInfo({ path }).pathProfile]);
+      if (pathProfile !== "" && cleanText(pathProfile) !== cleanText(profil))
+        return;
+      if (rank === 5)
+        updates.voies_rang5++;
+      if (rank >= 4)
+        updates.voies_rang4++;
+      if (rank >= 3)
+        updates.voies_rang3++;
+    });
+    setAttrs(updates);
+  });
+});
+
+/**
  * On change of buffs_voies
  * Create custom attributes
  */
@@ -22067,11 +22106,13 @@ on("clicked:def_config-btn", function() {
     ...SWData.PC.LANGUAGES.map(lang => `$nom_${lang}`),
     ...seq(4).map(s => `$nom_lang${s}`)
   ];
-  const attrName = (attr) => attr.replace(/^\$/, "");
+
+  const strAttr = (attr) => attr.replace(/^\$/, "");
+
   getAttrs([
     "character_name", "sheet_type",
-    ...allConfigs.map(attr => attrName(attr)),
-    ...languages.map(attr => attrName(attr))
+    ...allConfigs.map(attr => strAttr(attr)),
+    ...languages.map(attr => strAttr(attr))
   ], function(values) {
     const sheetBase = isPC(values.sheet_type) ? "PJBase" : "PNJBase";
 
@@ -22080,7 +22121,7 @@ on("clicked:def_config-btn", function() {
       const updates = new Map();
       allConfigs.forEach(attr => {
         if (attr.startsWith("$"))
-          updates.set(attrName(attr), strval(values[attrName(attr)]))
+          updates.set(strAttr(attr), strval(values[strAttr(attr)]))
         else
           updates.set(attr, intval(values[attr]))
       });
@@ -26132,14 +26173,12 @@ on("change:pc change:tkmarker_pc_on change:tkmarker_pc", function() {
 });
 
 /**
- * Update 
- * - noms_rangs attribute
- * - voies_rang(345) attributes
+ * Update noms_rangs attribute
  */
 function updateAbilityList() {
   const allRanksOwned = allPathRanks("rankOwned");
   const allRanks = [
-    "profil", 
+    "profil",
     "noms_voies", "rangs_voies", "noms_rangs",
     ...allRanksOwned,
     ...allPathRanks("rankName"),
@@ -26156,20 +26195,15 @@ function updateAbilityList() {
       const { pathName, rankName } = abilityInfo(owned);
       return { id: owned, rank: cleanText(values[rankName]), path: cleanText(values[pathName]) };
     });
-    const updates = {};
-    seq(3, 3).forEach(rank => {
-      const count = getPathsWithRank({ profile: strval(values.profil), minRank: rank}, values);
-      updates[`voies_rang${rank}`] = count;
-    });
-    setAttrs({ ...updates, noms_rangs: JSON.stringify(abilityList) });
+    setAttrs({ noms_rangs: JSON.stringify(abilityList) });
   });
 }
 
-on("sheet:opened "
-  + changeEvent(allPathRanks("rankOwned")) 
-  + changeEvent(allPathRanks("rankName"))
-  + changeEvent(allPathRanks("rankProps"))
-  + changeEvent(seq(9).map(path => abilityInfo({ path }).pathName)), updateAbilityList);
+on("sheet:opened"
+  + " " + changeEvent(allPathRanks("rankOwned"))
+  + " " + changeEvent(allPathRanks("rankName"))
+  + " " + changeEvent(allPathRanks("rankProps"))
+  + " " + changeEvent(seq(9).map(path => abilityInfo({ path }).pathName)), updateAbilityList);
 
 /**
  * Update labels in gears
