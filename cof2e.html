@@ -6305,19 +6305,28 @@
             </details>
             
             <details name="config-col2">
-              <input type="hidden" name="attr_voies_rang", value="">
               <summary>
-                <h4>Voies avec rang acquis</h4>
+                <h4>Voies avec rangs acquis</h4>
               </summary>
               <ul>
-                <li>Rang 3 : 
-                  <span name="attr_voies_rang3" title="@{voies_rang3} Nombre de voies avec le rang 3"></span>
+                <li>
+                  <div class="pc-configs ranks345">
+                    <span>Rang 3 : </span>
+                    <span name="attr_voies_rang3" title="@{voies_rang3} Nombre de voies avec le rang 3"></span>
+                  </div>
+                  
                 </li>
-                <li>Rang 4 :
-                  <span name="attr_voies_rang4" title="@{voies_rang4} Nombre de voies avec le rang 4"></span>
+                <li>
+                  <div class="pc-configs ranks345">
+                    <span>Rang 4 : </span>
+                    <span name="attr_voies_rang4" title="@{voies_rang4} Nombre de voies avec le rang 4"></span>
+                  </div>
                 </li>
-                <li>Rang 5 :
-                  <span name="attr_voies_rang5" title="@{voies_rang5} Nombre de voies avec le rang 5"></span>
+                <li>
+                  <div class="pc-configs ranks345">
+                    <span>Rang 5 : </span>
+                    <span name="attr_voies_rang5" title="@{voies_rang5} Nombre de voies avec le rang 5"></span>
+                  </div>
                 </li>
               </ul>
             </details>
@@ -19150,28 +19159,26 @@ seq(9).forEach(path => {
 /**
  * Update paths with attained ranks 3,4,5
  */
+function pathProfiles() {
+  return SWData.settings.allProfilePaths.map(path => abilityInfo({ path }).pathProfile);
+}
+
+function pathRanks() {
+  return SWData.settings.allProfilePaths.map(path => `rang_voie${path}`);
+}
+
 on("sheet:opened"
-  + " " + changeEvent(SWData.settings.allProfilePaths.map(path => abilityInfo({ path }).pathProfile))
-  + " " + changeEvent(SWData.settings.allProfilePaths.map(path => `rang_voie${path}`))
+  + " " + changeEvent(pathProfiles())
+  + " " + changeEvent(pathRanks())
 , function() {
-  const pathRanks = SWData.settings.allProfilePaths.map(path => `rang_voie${path}`);
-  const attrs = [
-    "profil",
-    ...SWData.settings.allProfilePaths.map(path => abilityInfo({ path }).pathProfile),
-    ...pathRanks,
-  ];
-  getAttrs(attrs, function(values) {
+  getAttrs([ "profil", ...pathProfiles(), ...pathRanks() ], function(values) {
     const profil = strval(values.profil);
-    const updates = {
-      voies_rang3: 0,
-      voies_rang4: 0,
-      voies_rang5: 0,
-    }   
+    const updates = { voies_rang3 : 0, voies_rang4 : 0, voies_rang5 : 0 };
     SWData.settings.allProfilePaths.forEach((path, ix) => {
-      const rank = intval(values[pathRanks[ix]]);
       const pathProfile = strval(values[abilityInfo({ path }).pathProfile]);
       if (pathProfile !== "" && cleanText(pathProfile) !== cleanText(profil))
         return;
+      const rank = intval(values[pathRanks()[ix]]);
       if (rank === 5)
         updates.voies_rang5++;
       if (rank >= 4)

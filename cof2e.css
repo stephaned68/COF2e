@@ -1364,7 +1364,8 @@ input[value="0"].ability-uses + div.ability-uses {
   gap: 2px;
 }
 
-.pc-config-tab div.pc-configs.rollmod {
+.pc-config-tab div.pc-configs.rollmod,
+.pc-config-tab div.pc-configs.ranks-345 {
   display: grid;
   grid-template-columns: 30% 70%;
   gap: 2px;
