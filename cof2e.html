@@ -6310,20 +6310,20 @@
               </summary>
               <ul>
                 <li>
-                  <div class="pc-configs ranks345">
+                  <div class="pc-configs ranks-345">
                     <span>Rang 3 : </span>
                     <span name="attr_voies_rang3" title="@{voies_rang3} Nombre de voies avec le rang 3"></span>
                   </div>
                   
                 </li>
                 <li>
-                  <div class="pc-configs ranks345">
+                  <div class="pc-configs ranks-345">
                     <span>Rang 4 : </span>
                     <span name="attr_voies_rang4" title="@{voies_rang4} Nombre de voies avec le rang 4"></span>
                   </div>
                 </li>
                 <li>
-                  <div class="pc-configs ranks345">
+                  <div class="pc-configs ranks-345">
                     <span>Rang 5 : </span>
                     <span name="attr_voies_rang5" title="@{voies_rang5} Nombre de voies avec le rang 5"></span>
                   </div>
@@ -23896,6 +23896,7 @@ on("change:repeating_npcarmes:arme-nom clicked:renum_npcatk-btn", function(event
         let natural = false;
         switch (true) {
           case (name.includes("coup")):
+          case (name.includes("tentacule")):
             updates.set(rptAttr(rptAtk, "arme-dmtype"), "coup");
             natural = true;
             break;
