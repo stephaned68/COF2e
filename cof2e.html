@@ -21390,7 +21390,7 @@ on(changeEvent([
       let thrownId = "";
       if (!attackId) {
         attackId = generateRowID();
-        if (attackRow.has("lancer") && !hasMODScript(values))
+        if (attackRow.has("lancer"))
           thrownId = generateRowID();
       }
 
@@ -21466,6 +21466,13 @@ on(changeEvent([
         attributes.set(rptAttr("armes", "arme-bonus", thrownId), "0");
         attributes.set(rptAttr("armes", "arme-portee", thrownId), attackRow.get("lancer"));
         attributes.set(rptAttr("armes", "arme-atktype", thrownId), "jet");
+        if (hasMODScript(values)) {
+          attributes.keys().forEach(attr => {
+            if (rptInfo(attr).section === "armes" && rptInfo(attr).rowId === attackId)
+              attributes.delete(attr); // create thrown attack only
+          });
+          attributes.set(rptAttr("equipement", "equip-atkid"), thrownId);
+        }
       }
     }
 
